@@ -9,6 +9,7 @@ export type { ContactSubmission }
 const RECIPIENT_ENV: Record<ContactUsTypeEnum, string> = {
   [ContactUsTypeEnum.CONTACT]: 'CONTACT_TO_CONTACT',
   [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'CONTACT_TO_COMPLAINT',
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: 'CONTACT_TO_ANTI_CORRUPTION',
   [ContactUsTypeEnum.IR_CONTACT]: 'CONTACT_TO_IR',
   [ContactUsTypeEnum.COMPANY_SECRETARY]: 'CONTACT_TO_SECRETARY',
 }

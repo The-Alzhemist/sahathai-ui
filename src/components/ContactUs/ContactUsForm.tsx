@@ -6,6 +6,7 @@ import { useRef } from 'react'
 import {
   CONTACT_HONEYPOT_FIELD,
   ContactUsTypeEnum,
+  isComplaintContactType,
 } from '@/enums/ContactUsEnum'
 import { ContactTypeField } from '../forms/ContactTypeField'
 import { InputField } from '../forms/InputField'
@@ -30,7 +31,7 @@ import { IconProps } from '../icons/interface'
 // Form type tabs shown for each variant; the first one is selected by default
 const VARIANT_TYPES: Record<ContactUsFormVariant, ContactUsTypeEnum[]> = {
   default: [ContactUsTypeEnum.CONTACT, ContactUsTypeEnum.FRAUD_COMPLAINT],
-  complaint: [ContactUsTypeEnum.FRAUD_COMPLAINT],
+  antiCorruption: [ContactUsTypeEnum.ANTI_CORRUPTION],
   ir: [ContactUsTypeEnum.IR_CONTACT],
   companySecretary: [ContactUsTypeEnum.COMPANY_SECRETARY],
 }
@@ -44,11 +45,21 @@ const TYPE_TAB: Record<
     labelKey: 'fraudComplaintForm',
     Icon: RedWarningIcon,
   },
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: {
+    labelKey: 'antiCorruptionForm',
+    Icon: RedWarningIcon,
+  },
   [ContactUsTypeEnum.IR_CONTACT]: { labelKey: 'irContactForm', Icon: MailIcon },
   [ContactUsTypeEnum.COMPANY_SECRETARY]: {
     labelKey: 'companySecretaryForm',
     Icon: MailIcon,
   },
+}
+
+// Email shown on complaint-style forms; kept per type so each can change on its own
+const COMPLAINT_EMAIL: Partial<Record<ContactUsTypeEnum, string>> = {
+  [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'cs@sahathaiterminal.com',
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: 'anticorrupt.stt@sahathaiterminal.com',
 }
 
 const TOAST_OPTIONS: ToastOptions = {
@@ -98,7 +109,7 @@ export function ContactUsForm({ variant = 'default' }: ContactUsFormProps) {
       onSubmit={handleOnSubmitForm}
     >
       {({ values, isSubmitting }) => {
-        const isComplaint = values.type === ContactUsTypeEnum.FRAUD_COMPLAINT
+        const isComplaint = isComplaintContactType(values.type)
         const isContact = !isComplaint
         return (
           <Form>
@@ -172,7 +183,7 @@ export function ContactUsForm({ variant = 'default' }: ContactUsFormProps) {
                 </button>
               </div>
               <div className='min-w-0 flex-1 space-y-[33px]'>
-                {values.type === ContactUsTypeEnum.FRAUD_COMPLAINT && (
+                {isComplaint && (
                   <>
                     <Card
                       Icon={LocationIcon}
@@ -195,7 +206,7 @@ export function ContactUsForm({ variant = 'default' }: ContactUsFormProps) {
                     <Card
                       Icon={EnvelopeIcon}
                       title={common('email')}
-                      description='anticorrupt.stt@sahathaiterminal.com'
+                      description={COMPLAINT_EMAIL[values.type] ?? ''}
                       contactUsType={values.type}
                     />
                   </>
