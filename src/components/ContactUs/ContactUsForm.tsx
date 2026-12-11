@@ -58,7 +58,7 @@ const TYPE_TAB: Record<
 
 // Email shown on complaint-style forms; kept per type so each can change on its own
 const COMPLAINT_EMAIL: Partial<Record<ContactUsTypeEnum, string>> = {
-  [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'anticorrupt.stt@sahathaiterminal.com',
+  [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'cs@sahathaiterminal.com',
   [ContactUsTypeEnum.ANTI_CORRUPTION]: 'anticorrupt.stt@sahathaiterminal.com',
 }
 
