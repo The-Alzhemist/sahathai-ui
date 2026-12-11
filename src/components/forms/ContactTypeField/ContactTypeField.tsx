@@ -1,6 +1,6 @@
 import { cn } from '@/libs/util'
 import { ContactTypeFieldProps } from './interface'
-import { ContactUsTypeEnum } from '@/enums/ContactUsEnum'
+import { isComplaintContactType } from '@/enums/ContactUsEnum'
 
 export function ContactTypeField({
   className,
@@ -17,7 +17,7 @@ export function ContactTypeField({
         'flex items-center gap-x-[20px] cursor-pointer py-[16.5px] px-[29px] rounded-[10px] border border-white shadow-6 bg-white text-darkGray',
         {
           'pointer-events-none': disabled,
-          [contactUsType === ContactUsTypeEnum.FRAUD_COMPLAINT
+          [isComplaintContactType(contactUsType)
             ? 'border-red-400'
             : 'border-primary']: checked,
         },

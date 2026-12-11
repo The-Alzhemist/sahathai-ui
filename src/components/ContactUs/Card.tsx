@@ -1,5 +1,5 @@
 import { CardProps } from '@/components/ContactUs/interface'
-import { ContactUsTypeEnum } from '@/enums/ContactUsEnum'
+import { isComplaintContactType } from '@/enums/ContactUsEnum'
 
 export function Card({ Icon, title, description, contactUsType }: CardProps) {
   return (
@@ -7,7 +7,7 @@ export function Card({ Icon, title, description, contactUsType }: CardProps) {
       <div className='col-span-2 flex gap-x-[16px] items-center'>
         <div
           className={`w-[40px] h-[40px] rounded-full ${
-            contactUsType === ContactUsTypeEnum.FRAUD_COMPLAINT
+            isComplaintContactType(contactUsType)
               ? 'bg-red-400'
               : 'bg-background'
           } flex items-center justify-center text-white`}

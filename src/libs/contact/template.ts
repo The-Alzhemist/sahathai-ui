@@ -29,6 +29,11 @@ const TYPE_STYLE: Record<ContactUsTypeEnum, TypeStyle> = {
     labelEn: 'Service complaint',
     ...RED,
   },
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: {
+    label: 'แบบฟอร์มต่อต้านการทุจริตคอร์รัปชั่น',
+    labelEn: 'Anti-corruption',
+    ...RED,
+  },
   [ContactUsTypeEnum.IR_CONTACT]: {
     label: 'แบบฟอร์มติดต่อ IR',
     labelEn: 'Investor relations',
