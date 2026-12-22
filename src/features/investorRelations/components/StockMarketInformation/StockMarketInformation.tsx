@@ -14,8 +14,10 @@ const StockMarketInformation = async ({
     'InvestorInformationPage.StockMarketInformation'
   )
 
-  const lastPriceData = (stockData && stockData[stockData.length - 1]) || 0
-  const changedPrice = lastPriceData.high - lastPriceData.low || 0
+  const lastPriceData = stockData[stockData.length - 1]
+  const changedPrice = lastPriceData
+    ? (lastPriceData.high - lastPriceData.low).toFixed(2)
+    : '-'
 
   return (
     <section>
@@ -57,12 +59,12 @@ const StockMarketInformation = async ({
                 <div className='flex flex-col'>
                   <span>{t('maxPrice')}</span>
                   <span className='text-xs text-gray-500'>
-                    ( {t('updateDate')}: {lastPriceData.date})
+                    ( {t('updateDate')}: {lastPriceData?.date ?? '-'})
                   </span>
                 </div>
               </td>
               <td className='px-6 py-4 text-darkGray text-right'>
-                {lastPriceData.high}
+                {lastPriceData?.high ?? '-'}
               </td>
             </tr>
             <tr className='border-b'>
@@ -76,12 +78,12 @@ const StockMarketInformation = async ({
                 <div className='flex flex-col'>
                   <span>{t('minPrice')}</span>
                   <span className='text-xs text-gray-500'>
-                    ({t('updateDate')}: {lastPriceData.date})
+                    ({t('updateDate')}: {lastPriceData?.date ?? '-'})
                   </span>
                 </div>
               </td>
               <td className='px-6 py-4 text-darkGray text-right'>
-                {lastPriceData.low}
+                {lastPriceData?.low ?? '-'}
               </td>
             </tr>
 
@@ -97,7 +99,7 @@ const StockMarketInformation = async ({
                 <span>{t('change')}</span>
               </td>
               <td className='px-6 py-4 text-darkGray text-right'>
-                {`${changedPrice.toFixed(2)}`}
+                {changedPrice}
               </td>
             </tr>
 
@@ -112,7 +114,7 @@ const StockMarketInformation = async ({
                 {t('quantity')}
               </td>
               <td className='px-6 py-4 text-darkGray text-right'>
-                {lastPriceData.volume}
+                {lastPriceData?.volume ?? '-'}
               </td>
             </tr>
           </tbody>

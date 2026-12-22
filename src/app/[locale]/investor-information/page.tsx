@@ -1,5 +1,6 @@
 import { StockData } from '@/features/investorRelations/components/StockMarketInformation/interface'
 import { InvestorInformationPage } from '@/features/investorRelations/pages/InvestorInformationPage'
+import { getStockData } from '@/libs/stock'
 import { getAnnualReports } from '@/libs/strapi/annualReport'
 import { getTranslations } from 'next-intl/server'
 import { headers } from 'next/headers'
@@ -27,12 +28,7 @@ export default async function InvestorInformation({
       },
     ]
   } else {
-    // free api called for 20 times/day
-    const response = await fetch(
-      `https://eodhd.com/api/eod/PORT.BK?api_token=677622d53db520.53886203&fmt=json`,
-      { next: { revalidate: 60 * 60 * 12 } }
-    ) // every 12 hr/call api again
-    stockData = await response.json()
+    stockData = await getStockData()
   }
 
   const annualReportResponse = await getAnnualReports(locale, 3)
