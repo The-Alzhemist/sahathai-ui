@@ -330,15 +330,16 @@ export async function POST(req: NextRequest) {
       )
     }
 
-    const tag = ARTICLE_REVALIDATE_TAG[type]
-
-    if (!tag) {
+    if (!ARTICLE_REVALIDATE_TAG[type]) {
       console.warn('Ignoring unknown article type:', type)
       return NextResponse.json({ ok: true, skipped: true })
     }
 
-    console.log(`------ Revalidate tag: ${tag} ------`)
-    revalidateTag(tag)
+    // The payload only carries the new type. If an editor moved the article to
+    // another category, the old category's list is stale too, so refresh all.
+    const tags = Object.values(ARTICLE_REVALIDATE_TAG)
+    console.log(`------ Revalidate tags: ${tags.join(', ')} ------`)
+    tags.forEach(articleTag => revalidateTag(articleTag))
     revalidateTag(`article:${slug}`)
 
     return NextResponse.json({
