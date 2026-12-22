@@ -1,10 +1,10 @@
 {
   "NewsPage": {
     "latestNews": "Latest News",
-    "pressRelease": "News & Articles",
+    "pressRelease": "Press Release",
     "latestBlog": "Latest Articles",
     "latestPressRelease": "Latest Press Releases",
-    "allPressRelease": "All Press Releases",
+    "allPressRelease": "All News",
     "allBlog": "CSR Activities",
     "Brochure": {
       "title": "Download Our Brochure Here",
