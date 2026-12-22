@@ -13,7 +13,10 @@ import { useRouter } from '@/libs/intl/navigation'
 import { ContactUsForm } from '@/components/ContactUs/ContactUsForm'
 import { useNavigationTick } from '@/context/NavigationTickContext'
 
-export function CodeOfConductPage({ policyData }: CodeOfConductPageProps) {
+export function CodeOfConductPage({
+  policyData,
+  contactFormInfo,
+}: CodeOfConductPageProps) {
   useRouter()
   const t = useTranslations('CodeConductPage')
   const { tick } = useNavigationTick()
@@ -36,7 +39,10 @@ export function CodeOfConductPage({ policyData }: CodeOfConductPageProps) {
             <PolicyDocumentList policies={policyData} />
           </section>
           <section className='pb-5 pt-[50px] max-w-4xl mx-auto space-y-6'>
-            <ContactUsForm variant='antiCorruption' />
+            <ContactUsForm
+              variant='antiCorruption'
+              contactFormInfo={contactFormInfo}
+            />
           </section>
         </Animation>
       </AnimatePresence>

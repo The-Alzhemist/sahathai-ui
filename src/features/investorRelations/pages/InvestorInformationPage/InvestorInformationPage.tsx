@@ -21,6 +21,7 @@ import { useNavigationTick } from '@/context/NavigationTickContext'
 export function InvestorInformationPage({
   stockData,
   annualReportData,
+  contactFormInfo,
 }: InvestorInformationPageProps) {
   const { tick } = useNavigationTick()
 
@@ -59,7 +60,10 @@ export function InvestorInformationPage({
 
                 <div className='relative max-w-[1040px] mx-auto py-[100px]'>
                   <Animation>
-                    <ContactUsForm variant='ir' />
+                    <ContactUsForm
+                      variant='ir'
+                      contactFormInfo={contactFormInfo}
+                    />
                   </Animation>
                 </div>
               </div>

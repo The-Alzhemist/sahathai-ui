@@ -1,9 +1,12 @@
 import { HomePage } from '@/features/home/pages/HomePage'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 
-export default function Home({ params }: { params: { locale: string } }) {
-  return <HomePage params={params} />
+export default async function Home({ params }: { params: { locale: string } }) {
+  const contactFormInfo = await getContactFormInfo(params.locale)
+
+  return <HomePage params={params} contactFormInfo={contactFormInfo} />
 }
 
 export async function generateMetadata({

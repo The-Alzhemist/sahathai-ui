@@ -11,7 +11,7 @@ import ContactUs from '@/components/ContactUs/ContactUs'
 import HomePageNews from '@/features/home/pages/HomePage/components/News'
 import { HomePageProps } from '@/features/home/pages/HomePage/withHomePage'
 
-export function HomePage({ params }: HomePageProps) {
+export function HomePage({ params, contactFormInfo }: HomePageProps) {
   return (
     <main>
       <Banner />
@@ -21,7 +21,10 @@ export function HomePage({ params }: HomePageProps) {
       <HomePageNews params={params} />
       <Highlight />
       <OurSubsidiaries />
-      <ContactUs className='mt-[94px] mb-[111px]' />
+      <ContactUs
+        className='mt-[94px] mb-[111px]'
+        contactFormInfo={contactFormInfo}
+      />
       <HamburgerMenu />
     </main>
   )

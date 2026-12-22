@@ -10,8 +10,13 @@ import SwiperVertical from '@/components/Header/components/SwiperVertical'
 import { AnimatePresence } from 'framer-motion'
 import { Animation } from '@/components/Animation'
 import { useNavigationTick } from '@/context/NavigationTickContext'
+import { ContactFormInfo } from '@/types/ContactFormInfo'
 
-export function ServicesPage() {
+export interface ServicesPageProps {
+  contactFormInfo: ContactFormInfo | null
+}
+
+export function ServicesPage({ contactFormInfo }: ServicesPageProps) {
   const { tick } = useNavigationTick()
 
   return (
@@ -23,7 +28,10 @@ export function ServicesPage() {
           <SwiperVertical />
           <ComprehensiveCommercialPortServices />
           <InventoryManagementServices />
-          <ContactUs className='pt-[80px] pb-[114px]' />
+          <ContactUs
+            className='pt-[80px] pb-[114px]'
+            contactFormInfo={contactFormInfo}
+          />
           {/* <CookieConsentFloatingBar /> */}
         </Animation>
       </AnimatePresence>

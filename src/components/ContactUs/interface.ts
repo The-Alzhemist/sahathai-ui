@@ -1,14 +1,17 @@
 import { ContactUsTypeEnum } from '@/enums/ContactUsEnum'
 import { IconProps } from '../icons/interface'
+import { ContactFormInfo } from '@/types/ContactFormInfo'
 
 export interface ContactUsProps {
   className?: string
   isShowMenuBar?: boolean
+  contactFormInfo: ContactFormInfo | null
 }
 
 export interface ContactUsAcceptProps {
   className?: string
   isShowMenuBar?: boolean
+  contactFormInfo: ContactFormInfo | null
 }
 
 export interface CardProps {
@@ -34,4 +37,6 @@ export type ContactUsFormVariant =
 
 export interface ContactUsFormProps {
   variant?: ContactUsFormVariant
+  // From the CMS single type `contact-form-info`; null falls back to the message files
+  contactFormInfo: ContactFormInfo | null
 }

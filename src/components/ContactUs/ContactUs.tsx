@@ -14,7 +14,11 @@ import { Menu } from '@/components/Menu'
 import { ContactUsForm } from './ContactUsForm'
 import { useNavigationTick } from '@/context/NavigationTickContext'
 
-const ContactUs = ({ className, isShowMenuBar = false }: ContactUsProps) => {
+const ContactUs = ({
+  className,
+  isShowMenuBar = false,
+  contactFormInfo,
+}: ContactUsProps) => {
   const t = useTranslations('ContactUs')
 
   const { tick } = useNavigationTick()
@@ -29,7 +33,7 @@ const ContactUs = ({ className, isShowMenuBar = false }: ContactUsProps) => {
         >
           {t('title')}
         </h2>
-        <ContactUsForm />
+        <ContactUsForm contactFormInfo={contactFormInfo} />
         <section className='flex overflow-hidden rounded-[10px] bg-[#F7F9FC] mobile:flex-col'>
           <div className='flex items-center justify-center px-10  shrink-0  mobile:w-full mobile:p-5'>
             <div className='rounded-[14px] bg-white p-[24px] shadow-6 md:w-[300px]'>

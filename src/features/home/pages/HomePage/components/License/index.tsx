@@ -10,7 +10,7 @@ import { LicenseCard } from '../LicenseCard'
 
 const CARD_HEIGHT = 88
 
-export async function License({ params }: HomePageProps) {
+export async function License({ params }: Pick<HomePageProps, 'params'>) {
   const t = await getTranslations('HomePage.License')
 
   const { data: qualityAchievement } = await getQualityAchievement(
