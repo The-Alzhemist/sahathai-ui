@@ -8,10 +8,12 @@ export function withInvestorInformationPage(
   function WithInvestorInformationPage({
     stockData,
     annualReportData,
+    contactFormInfo,
   }: InvestorInformationPageAcceptProps) {
     const props = {
       stockData,
       annualReportData,
+      contactFormInfo,
     }
 
     return <Component {...props} />

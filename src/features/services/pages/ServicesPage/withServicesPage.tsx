@@ -1,9 +1,9 @@
-import { FunctionComponentType } from '@/models/FunctionComponentType'
+import { ServicesPageProps } from './ServicesPage'
 import { useRouter } from '@/libs/intl/navigation'
-export function withServicesPage(Component: React.FC<FunctionComponentType>) {
-  function WithServicesPage() {
+export function withServicesPage(Component: React.FC<ServicesPageProps>) {
+  function WithServicesPage({ contactFormInfo }: ServicesPageProps) {
     useRouter() //NOTE:
-    return <Component />
+    return <Component contactFormInfo={contactFormInfo} />
   }
 
   return WithServicesPage

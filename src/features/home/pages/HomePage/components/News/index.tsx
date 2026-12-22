@@ -8,7 +8,9 @@ import { ArticleCardDataType } from '@/types/ArticleCardDataType'
 import React from 'react'
 import { HomePageProps } from '@/features/home/pages/HomePage/withHomePage'
 
-export default async function HomePageNews({ params }: HomePageProps) {
+export default async function HomePageNews({
+  params,
+}: Pick<HomePageProps, 'params'>) {
   const t = await getTranslations('NewsPage')
 
   const locale = params.locale

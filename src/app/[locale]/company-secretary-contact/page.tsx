@@ -1,9 +1,16 @@
 import { getTranslations } from 'next-intl/server'
+import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 
 import { CompanySecretaryContactPage } from '@/features/companySecretaryContact/CompanySecretaryContactPage'
 
-export default function CompanySecretaryContact() {
-  return <CompanySecretaryContactPage />
+export default async function CompanySecretaryContact({
+  params: { locale },
+}: {
+  params: { locale: string }
+}) {
+  const contactFormInfo = await getContactFormInfo(locale)
+
+  return <CompanySecretaryContactPage contactFormInfo={contactFormInfo} />
 }
 
 export async function generateMetadata({

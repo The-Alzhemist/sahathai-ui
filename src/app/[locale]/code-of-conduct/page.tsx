@@ -1,5 +1,6 @@
 import { CodeOfConductPage } from '@/features/investorRelations/pages/CodeConductPage/CodeConductPage'
 import { getPolicies } from '@/libs/strapi/policy'
+import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getTranslations } from 'next-intl/server'
 
 export default async function CodeOfConduct({
@@ -9,9 +10,17 @@ export default async function CodeOfConduct({
 }) {
   const { locale } = params
 
-  const response = await getPolicies(locale)
+  const [response, contactFormInfo] = await Promise.all([
+    getPolicies(locale),
+    getContactFormInfo(locale),
+  ])
 
-  return <CodeOfConductPage policyData={response.data} />
+  return (
+    <CodeOfConductPage
+      policyData={response.data}
+      contactFormInfo={contactFormInfo}
+    />
+  )
 }
 
 export async function generateMetadata() {

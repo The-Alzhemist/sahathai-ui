@@ -1,8 +1,21 @@
 import ContactUs from '@/components/ContactUs/ContactUs'
 import { getTranslations } from 'next-intl/server'
+import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 
-export default function Contact() {
-  return <ContactUs className='pb-[124px]' isShowMenuBar={true} />
+export default async function Contact({
+  params: { locale },
+}: {
+  params: { locale: string }
+}) {
+  const contactFormInfo = await getContactFormInfo(locale)
+
+  return (
+    <ContactUs
+      className='pb-[124px]'
+      isShowMenuBar={true}
+      contactFormInfo={contactFormInfo}
+    />
+  )
 }
 
 export async function generateMetadata({

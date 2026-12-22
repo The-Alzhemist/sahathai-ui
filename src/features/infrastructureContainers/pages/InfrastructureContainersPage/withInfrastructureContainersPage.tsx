@@ -5,8 +5,14 @@ export function withInfrastructureContainersPage(
 ) {
   function WithInfrastructureContainersPage({
     machineryData,
+    contactFormInfo,
   }: InfrastructureContainersPageProps) {
-    return <Component machineryData={machineryData} />
+    return (
+      <Component
+        machineryData={machineryData}
+        contactFormInfo={contactFormInfo}
+      />
+    )
   }
 
   return WithInfrastructureContainersPage

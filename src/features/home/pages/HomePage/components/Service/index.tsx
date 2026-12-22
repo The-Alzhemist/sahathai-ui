@@ -8,7 +8,7 @@ import { getStrapiImageUrl } from '@/libs/util'
 import { HomePageProps } from '@/features/home/pages/HomePage/withHomePage'
 import { ServiceCard } from '../ServiceCard'
 
-export async function Service({ params }: HomePageProps) {
+export async function Service({ params }: Pick<HomePageProps, 'params'>) {
   const t = await getTranslations('HomePage.Service')
   const common = await getTranslations('common')
 

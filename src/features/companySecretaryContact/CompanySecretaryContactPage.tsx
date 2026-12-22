@@ -5,8 +5,15 @@ import { Menu } from '@/components/Menu'
 import { Animation } from '@/components/Animation'
 import { ContactUsForm } from '@/components/ContactUs/ContactUsForm'
 import { useNavigationTick } from '@/context/NavigationTickContext'
+import { ContactFormInfo } from '@/types/ContactFormInfo'
 
-export function CompanySecretaryContactPage() {
+interface CompanySecretaryContactPageProps {
+  contactFormInfo: ContactFormInfo | null
+}
+
+export function CompanySecretaryContactPage({
+  contactFormInfo,
+}: CompanySecretaryContactPageProps) {
   const t = useTranslations('CompanySecretaryContact')
   const { tick } = useNavigationTick()
 
@@ -20,7 +27,10 @@ export function CompanySecretaryContactPage() {
         >
           {t('title')}
         </h2>
-        <ContactUsForm variant='companySecretary' />
+        <ContactUsForm
+          variant='companySecretary'
+          contactFormInfo={contactFormInfo}
+        />
       </section>
     </Animation>
   )

@@ -12,6 +12,7 @@ import { InfrastructureContainersPageProps } from './interface'
 
 export function InfrastructureContainersPage({
   machineryData,
+  contactFormInfo,
 }: InfrastructureContainersPageProps) {
   const { tick } = useNavigationTick()
 
@@ -26,7 +27,7 @@ export function InfrastructureContainersPage({
           <LogisticInnovation />
           {/*<FreeTradeZone />*/}
           <OperationGuidelines />
-          <ContactUs className='my-[80px]' />
+          <ContactUs className='my-[80px]' contactFormInfo={contactFormInfo} />
         </Animation>
       </AnimatePresence>
     </main>

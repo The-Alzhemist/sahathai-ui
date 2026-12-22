@@ -27,6 +27,10 @@ import {
   ContactUsFormVariant,
 } from './interface'
 import { IconProps } from '../icons/interface'
+import {
+  ContactFormInfoPanelField,
+  ContactPanelField,
+} from '@/types/ContactFormInfo'
 
 // Form type tabs shown for each variant; the first one is selected by default
 const VARIANT_TYPES: Record<ContactUsFormVariant, ContactUsTypeEnum[]> = {
@@ -56,10 +60,72 @@ const TYPE_TAB: Record<
   },
 }
 
-// Email shown on complaint-style forms; kept per type so each can change on its own
-const COMPLAINT_EMAIL: Partial<Record<ContactUsTypeEnum, string>> = {
+// Emails stay in code on purpose: the client asks the dev team to change them,
+// so they are not part of the CMS panel
+const TYPE_EMAIL: Record<ContactUsTypeEnum, string> = {
+  [ContactUsTypeEnum.CONTACT]: 'cs@sahathaiterminal.com',
   [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'cs@sahathaiterminal.com',
   [ContactUsTypeEnum.ANTI_CORRUPTION]: 'anticorrupt.stt@sahathaiterminal.com',
+  [ContactUsTypeEnum.IR_CONTACT]: 'ir@sahathaiterminal.com',
+  [ContactUsTypeEnum.COMPANY_SECRETARY]: 'papichaya.b@sahathaiterminal.com',
+}
+
+// Field of the CMS single type `contact-form-info` that holds each form's panel
+const TYPE_PANEL_FIELD: Record<ContactUsTypeEnum, ContactFormInfoPanelField> = {
+  [ContactUsTypeEnum.CONTACT]: 'contactForm',
+  [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'fraudComplaintForm',
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: 'antiCorruptionForm',
+  [ContactUsTypeEnum.IR_CONTACT]: 'irContactForm',
+  [ContactUsTypeEnum.COMPANY_SECRETARY]: 'companySecretaryForm',
+}
+
+// Message keys of the coordinator row title
+const COORDINATOR_TITLE_KEY: Record<ContactUsTypeEnum, string> = {
+  [ContactUsTypeEnum.CONTACT]: 'customerService.coordinator.title',
+  [ContactUsTypeEnum.FRAUD_COMPLAINT]: 'customerService.coordinator.title',
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: 'customerService.coordinator.title',
+  [ContactUsTypeEnum.IR_CONTACT]: 'investorRelations.coordinator.title',
+  [ContactUsTypeEnum.COMPANY_SECRETARY]: 'companySecretary.coordinator.title',
+}
+
+// Message keys used when the CMS has no panel for a form (not filled in yet,
+// not published, or no entry in this locale); null means the row is not shown
+const FALLBACK_PANEL_KEYS: Record<ContactUsTypeEnum, PanelValues<string | null>> = {
+  [ContactUsTypeEnum.CONTACT]: {
+    intro: null,
+    address: 'address.description',
+    coordinator: 'customerService.coordinator.description',
+    phone: 'contactNumber.description',
+    fax: null,
+  },
+  [ContactUsTypeEnum.FRAUD_COMPLAINT]: {
+    intro: null,
+    address: 'address.descriptionComplaint',
+    coordinator: null,
+    phone: 'contactNumber.description',
+    fax: 'fax.description',
+  },
+  [ContactUsTypeEnum.ANTI_CORRUPTION]: {
+    intro: null,
+    address: 'address.descriptionComplaint',
+    coordinator: null,
+    phone: 'contactNumber.description',
+    fax: 'fax.description',
+  },
+  [ContactUsTypeEnum.IR_CONTACT]: {
+    intro: 'investorRelations.description',
+    address: null,
+    coordinator: 'investorRelations.coordinator.description',
+    phone: 'contactNumber.description',
+    fax: null,
+  },
+  [ContactUsTypeEnum.COMPANY_SECRETARY]: {
+    intro: null,
+    address: 'companySecretary.address',
+    coordinator: 'companySecretary.coordinator.description',
+    phone: 'companySecretary.phone',
+    fax: null,
+  },
 }
 
 const TOAST_OPTIONS: ToastOptions = {
@@ -68,10 +134,90 @@ const TOAST_OPTIONS: ToastOptions = {
   theme: 'light',
 }
 
-export function ContactUsForm({ variant = 'default' }: ContactUsFormProps) {
+type PanelValues<T> = Record<ContactPanelField, T>
+
+function hasText(value: string | null | undefined): value is string {
+  return !!value?.trim()
+}
+
+// Rows in a fixed order: intro, address, coordinator, phone, fax, email.
+// An empty CMS field hides its row.
+function ContactPanelRows({
+  panel,
+  type,
+}: {
+  panel: PanelValues<string | null>
+  type: ContactUsTypeEnum
+}) {
+  const t = useTranslations('ContactUs')
+  const common = useTranslations('common')
+
+  return (
+    <>
+      {hasText(panel.intro) && (
+        <p className='body-1 text-black-6 whitespace-pre-line'>{panel.intro}</p>
+      )}
+      {hasText(panel.address) && (
+        <Card
+          Icon={LocationIcon}
+          title={t('address.title')}
+          description={panel.address}
+          contactUsType={type}
+        />
+      )}
+      {hasText(panel.coordinator) && (
+        <Card
+          Icon={UserIcon}
+          title={t(COORDINATOR_TITLE_KEY[type])}
+          description={panel.coordinator}
+          contactUsType={type}
+        />
+      )}
+      {hasText(panel.phone) && (
+        <Card
+          Icon={TelephoneIcon}
+          title={t('contactNumber.title')}
+          description={panel.phone}
+          contactUsType={type}
+        />
+      )}
+      {hasText(panel.fax) && (
+        <Card
+          Icon={PrinterIcon}
+          title={t('fax.title')}
+          description={panel.fax}
+          contactUsType={type}
+        />
+      )}
+      <Card
+        Icon={EnvelopeIcon}
+        title={common('email')}
+        description={TYPE_EMAIL[type]}
+        contactUsType={type}
+      />
+    </>
+  )
+}
+
+export function ContactUsForm({
+  variant = 'default',
+  contactFormInfo,
+}: ContactUsFormProps) {
   const t = useTranslations('ContactUs')
   const common = useTranslations('common')
   const types = VARIANT_TYPES[variant]
+
+  const fallbackPanel = (type: ContactUsTypeEnum): PanelValues<string | null> => {
+    const keys = FALLBACK_PANEL_KEYS[type]
+    const read = (key: string | null) => (key ? t(key) : null)
+    return {
+      intro: read(keys.intro),
+      address: read(keys.address),
+      coordinator: read(keys.coordinator),
+      phone: read(keys.phone),
+      fax: read(keys.fax),
+    }
+  }
   const initialValues: ContactUsFormType = {
     ...contactUsInitialValue,
     type: types[0],
@@ -183,115 +329,13 @@ export function ContactUsForm({ variant = 'default' }: ContactUsFormProps) {
                 </button>
               </div>
               <div className='min-w-0 flex-1 space-y-[33px]'>
-                {isComplaint && (
-                  <>
-                    <Card
-                      Icon={LocationIcon}
-                      title={t('address.title')}
-                      description={t('address.descriptionComplaint')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={TelephoneIcon}
-                      title={t('contactNumber.title')}
-                      description={t('contactNumber.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={PrinterIcon}
-                      title={t('fax.title')}
-                      description={t('fax.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={EnvelopeIcon}
-                      title={common('email')}
-                      description={COMPLAINT_EMAIL[values.type] ?? ''}
-                      contactUsType={values.type}
-                    />
-                  </>
-                )}
-                {values.type === ContactUsTypeEnum.CONTACT && (
-                  <>
-                    <Card
-                      Icon={LocationIcon}
-                      title={t('address.title')}
-                      description={t('address.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={UserIcon}
-                      title={t('customerService.coordinator.title')}
-                      description={t('customerService.coordinator.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={TelephoneIcon}
-                      title={t('contactNumber.title')}
-                      description={t('contactNumber.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={EnvelopeIcon}
-                      title={common('email')}
-                      description='cs@sahathaiterminal.com'
-                      contactUsType={values.type}
-                    />
-                  </>
-                )}
-                {values.type === ContactUsTypeEnum.IR_CONTACT && (
-                  <>
-                    <p className='body-1 text-black-6'>
-                      {t('investorRelations.description')}
-                    </p>
-                    <Card
-                      Icon={UserIcon}
-                      title={t('investorRelations.coordinator.title')}
-                      description={t('investorRelations.coordinator.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={TelephoneIcon}
-                      title={t('contactNumber.title')}
-                      description={t('contactNumber.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={EnvelopeIcon}
-                      title={common('email')}
-                      description='ir@sahathaiterminal.com'
-                      contactUsType={values.type}
-                    />
-                  </>
-                )}
-                {values.type === ContactUsTypeEnum.COMPANY_SECRETARY && (
-                  <>
-                    <Card
-                      Icon={LocationIcon}
-                      title={t('address.title')}
-                      description={t('companySecretary.address')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={UserIcon}
-                      title={t('companySecretary.coordinator.title')}
-                      description={t('companySecretary.coordinator.description')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={TelephoneIcon}
-                      title={t('contactNumber.title')}
-                      description={t('companySecretary.phone')}
-                      contactUsType={values.type}
-                    />
-                    <Card
-                      Icon={EnvelopeIcon}
-                      title={common('email')}
-                      description='papichaya.b@sahathaiterminal.com'
-                      contactUsType={values.type}
-                    />
-                  </>
-                )}
+                <ContactPanelRows
+                  panel={
+                    contactFormInfo?.[TYPE_PANEL_FIELD[values.type]] ??
+                    fallbackPanel(values.type)
+                  }
+                  type={values.type}
+                />
               </div>
             </div>
           </Form>
