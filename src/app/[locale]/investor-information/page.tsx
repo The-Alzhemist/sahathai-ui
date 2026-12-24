@@ -1,5 +1,6 @@
 import { StockData } from '@/features/investorRelations/components/StockMarketInformation/interface'
 import { InvestorInformationPage } from '@/features/investorRelations/pages/InvestorInformationPage'
+import { getInvestorVideoItems } from '@/libs/investorVideoItems'
 import { getStockData } from '@/libs/stock'
 import { getAnnualReports } from '@/libs/strapi/annualReport'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
@@ -32,9 +33,10 @@ export default async function InvestorInformation({
     stockData = await getStockData()
   }
 
-  const [annualReportResponse, contactFormInfo] = await Promise.all([
+  const [annualReportResponse, contactFormInfo, videos] = await Promise.all([
     getAnnualReports(locale, 3),
     getContactFormInfo(locale),
+    getInvestorVideoItems(locale),
   ])
 
   return (
@@ -42,6 +44,7 @@ export default async function InvestorInformation({
       stockData={stockData}
       annualReportData={annualReportResponse.data}
       contactFormInfo={contactFormInfo}
+      videos={videos}
     />
   )
 }

@@ -9,11 +9,13 @@ export function withInvestorInformationPage(
     stockData,
     annualReportData,
     contactFormInfo,
+    videos,
   }: InvestorInformationPageAcceptProps) {
     const props = {
       stockData,
       annualReportData,
       contactFormInfo,
+      videos,
     }
 
     return <Component {...props} />

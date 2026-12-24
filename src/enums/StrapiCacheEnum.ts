@@ -33,4 +33,5 @@ export enum StrapiRevalidateTag {
   LogisticInnovation = 'logistic-innovation:logistic-innovation',
   GuidelineHeading = 'guideline-heading:guideline-heading',
   OperationGuideline = 'operation-guideline:operation-guideline-list',
+  InvestorVideo = 'investor-video:investor-video',
 }
