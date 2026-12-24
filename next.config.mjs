@@ -12,6 +12,18 @@ const nextConfig = {
 
     return config
   },
+  // Keep the test site out of search results. This depends on the host, so the
+  // real domain is indexed without any change here. robots.txt must keep
+  // allowing crawlers, or they would never see this header.
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: '.*\\.vercel\\.app' }],
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ]
+  },
   images: {
     remotePatterns: [
       {
