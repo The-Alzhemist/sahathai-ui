@@ -89,12 +89,7 @@ http://localhost:3000
 - `/cn`
 - `/[locale]/about-us`
 - `/[locale]/services`
-- `/[locale]/services/container-services`
-- `/[locale]/services/container-maintenance`
-- `/[locale]/services/container-handling`
-- `/[locale]/services/barge-services`
-- `/[locale]/services/commercial-dock`
-- `/[locale]/services/ground-container-transportation-services`
+- `/[locale]/services/[slug]`
 - `/[locale]/infrastructure-containers`
 - `/[locale]/news`
 - `/[locale]/news/[slug]`

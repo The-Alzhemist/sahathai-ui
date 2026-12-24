@@ -1,16 +1,7 @@
-interface DetailType {
-  title?: string
-  imageUrl: string
-  contents: string[]
-}
+import { ServiceListItem, ServiceSection } from '@/types/ServiceListItem'
 
 export interface ComprehensiveCommercialPortDetailProps {
-  title: React.ReactNode
-  data: DetailType[]
+  service: ServiceListItem
 }
 
-export interface CardProps {
-  title?: string
-  imageUrl: string
-  contents: string[]
-}
+export type CardProps = ServiceSection

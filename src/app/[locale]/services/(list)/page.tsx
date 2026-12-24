@@ -1,15 +1,27 @@
 import { ServicesPage } from '@/features/services/pages/ServicesPage'
 import { getTranslations } from 'next-intl/server'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
+import { getServicesHeading } from '@/libs/strapi/servicesHeading'
+import { getServiceList } from '@/libs/serviceList'
 
 export default async function Services({
   params: { locale },
 }: {
   params: { locale: string }
 }) {
-  const contactFormInfo = await getContactFormInfo(locale)
+  const [contactFormInfo, servicesHeading, services] = await Promise.all([
+    getContactFormInfo(locale),
+    getServicesHeading(locale),
+    getServiceList(locale),
+  ])
 
-  return <ServicesPage contactFormInfo={contactFormInfo} />
+  return (
+    <ServicesPage
+      contactFormInfo={contactFormInfo}
+      servicesHeading={servicesHeading}
+      services={services}
+    />
+  )
 }
 
 export async function generateMetadata({

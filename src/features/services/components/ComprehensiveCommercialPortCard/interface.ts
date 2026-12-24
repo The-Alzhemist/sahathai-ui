@@ -1,6 +1,5 @@
+import { ServiceListItem } from '@/types/ServiceListItem'
+
 export interface ComprehensiveCommercialPortCardProps {
-  title: React.ReactNode
-  content: string
-  imageUrl: string
-  link: string
+  service: ServiceListItem
 }

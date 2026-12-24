@@ -28,4 +28,6 @@ export enum StrapiRevalidateTag {
   HomeIntro = 'home-intro:home-intro',
   HomeHighlight = 'home-highlight:home-highlight',
   HomeSubsidiary = 'home-subsidiary:home-subsidiary',
+  ServicesHeading = 'services-heading:services-heading',
+  ServiceItem = 'service-item:service-item-list',
 }

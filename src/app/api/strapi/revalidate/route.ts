@@ -20,6 +20,11 @@ import { ARTICLE_REVALIDATE_TAG } from '@/libs/strapi/article'
 const DRAFT_PUBLISH_EVENTS = ['entry.publish', 'entry.unpublish']
 const NO_DRAFT_PUBLISH_EVENTS = ['entry.create', 'entry.update', 'entry.delete']
 
+// Deleting a published entry only sends entry.delete, without entry.unpublish
+// (checked in the source of Strapi 5.55), so lists whose entries editors remove
+// must listen to it too.
+const DELETABLE_EVENTS = [...DRAFT_PUBLISH_EVENTS, 'entry.delete']
+
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-webhook-secret')
 
@@ -247,6 +252,32 @@ export async function POST(req: NextRequest) {
       `------ Revalidate tag: ${StrapiRevalidateTag.HomeSubsidiary} ------`
     )
     revalidateTag(StrapiRevalidateTag.HomeSubsidiary)
+
+    return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
+  }
+
+  if (uid === 'api::services-heading.services-heading') {
+    if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
+
+    console.log(
+      `------ Revalidate tag: ${StrapiRevalidateTag.ServicesHeading} ------`
+    )
+    revalidateTag(StrapiRevalidateTag.ServicesHeading)
+
+    return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
+  }
+
+  if (uid === 'api::service-item.service-item') {
+    if (!event || !DELETABLE_EVENTS.includes(event)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
+
+    console.log(
+      `------ Revalidate tag: ${StrapiRevalidateTag.ServiceItem} ------`
+    )
+    revalidateTag(StrapiRevalidateTag.ServiceItem)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }

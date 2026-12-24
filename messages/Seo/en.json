@@ -10,6 +10,7 @@
     },
     "Service": {
       "Title": "Sahathai | Services",
+      "DetailTitle": "Sahathai | {name}",
       "Description": "Offering efficient logistics services, secure cargo handling, and storage solutions tailored to your needs."
     },
     "Infrastructure": {

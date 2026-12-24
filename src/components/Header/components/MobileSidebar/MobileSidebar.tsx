@@ -52,7 +52,9 @@ const SidebarLink = ({
       >
         {icon && icon}
         {isSubMenu && <span className='px-2 group-hover:text-navy'>-</span>}
-        <span className='text-black-6 group-hover:text-navy'>{label}</span>
+        <span className='[overflow-wrap:anywhere] text-black-6 group-hover:text-navy'>
+          {label}
+        </span>
       </Link>
     </div>
   )
@@ -99,7 +101,7 @@ const MobileSidebar = ({ handleOnToggle, isVisible }: MobileSidebarProps) => {
                     {menu.children.map(subMenu => {
                       return (
                         <SidebarLink
-                          key={subMenu.title}
+                          key={subMenu.pathname}
                           href={subMenu.pathname}
                           label={subMenu.title}
                           onClick={handleOnToggle}
