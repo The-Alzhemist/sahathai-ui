@@ -16,14 +16,7 @@
       "contactUs": "Contact Us"
     },
     "service": {
-      "title": "Services",
-      "commercialDock": "Commercial Dock",
-      "bargeServices": "Barge Services",
-      "containerHandling": "Container Handling | CFS LCL",
-      "containerMaintenance": "Container Maintenance",
-      "groundContainerTransportationServices": "Ground Container Transportation Services",
-      "containerServices": "Container Yard and Warehouse Services",
-      "serviceProviderImportExport": "Import and Export Representation Services"
+      "title": "Services"
     },
     "home": {
       "title": "Home"

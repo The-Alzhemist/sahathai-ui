@@ -58,10 +58,9 @@ export function Menu() {
               >
                 {menu.children.map(subMenu => {
                   return (
-                    <DropdownMenuItem key={subMenu.title}>
+                    <DropdownMenuItem key={subMenu.pathname}>
                       <Link
                         scroll={subMenu.isScroll}
-                        key={subMenu.title}
                         className={`!text-xs headline-6 !font-[300] block px-4 w-full py-3 hover:bg-blue-300 whitespace-nowrap hover:text-white rounded-sm transition-all outline-none z-20`}
                         target={subMenu.isExternalLink ? '_blank' : undefined}
                         rel={

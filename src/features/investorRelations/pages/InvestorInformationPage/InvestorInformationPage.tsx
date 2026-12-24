@@ -2,12 +2,10 @@
 
 import { FinancialReports } from '../../components/FinancialReports'
 
-import { CompanyIntroductionVideo } from '../../components/CompanyIntroductionVideo'
-
 import { Menu } from '@/components/Menu'
 import StockMarketInformation from '@/features/investorRelations/components/StockMarketInformation/StockMarketInformation'
 
-import { CompanyAdvertiseVideo } from '@/features/investorRelations/components/CompanyAdvertiseVideo'
+import { CompanyVideo } from '@/features/investorRelations/components/CompanyVideo'
 import { ContactUsForm } from '@/components/ContactUs/ContactUsForm'
 import { Background } from '@/components/Background'
 import { DoubleQuoteIcon } from '@/components/icons/DoubleQuoteIcon'
@@ -15,6 +13,7 @@ import { DoubleQuoteIcon } from '@/components/icons/DoubleQuoteIcon'
 import BannerImage from '@/components/Header/components/BannerImage/BannerImage'
 import { InvestorInformationPageProps } from '@/features/investorRelations/pages/InvestorInformationPage/interface'
 import { AnimatePresence } from 'framer-motion'
+import { Fragment } from 'react'
 import { Animation } from '@/components/Animation'
 import { useNavigationTick } from '@/context/NavigationTickContext'
 
@@ -22,6 +21,7 @@ export function InvestorInformationPage({
   stockData,
   annualReportData,
   contactFormInfo,
+  videos,
 }: InvestorInformationPageProps) {
   const { tick } = useNavigationTick()
 
@@ -43,17 +43,24 @@ export function InvestorInformationPage({
                 showBackground
               />
 
-              <Background className='!my-0'>
-                <div className='flex flex-col gap-y-10 bg-modellBgDark/60 py-[100px] px-5'>
-                  <CompanyIntroductionVideo />
-                  <DoubleQuoteIcon
-                    className='text-secondary self-center'
-                    width='36'
-                    height='17'
-                  />
-                  <CompanyAdvertiseVideo />
-                </div>
-              </Background>
+              {videos.length > 0 && (
+                <Background className='!my-0'>
+                  <div className='flex flex-col gap-y-10 bg-modellBgDark/60 py-[100px] px-5'>
+                    {videos.map((video, index) => (
+                      <Fragment key={video.id}>
+                        {index > 0 && (
+                          <DoubleQuoteIcon
+                            className='text-secondary self-center'
+                            width='36'
+                            height='17'
+                          />
+                        )}
+                        <CompanyVideo video={video} />
+                      </Fragment>
+                    ))}
+                  </div>
+                </Background>
+              )}
 
               <div className='w-full relative px-5 !mt-0'>
                 <div className="absolute opacity-100 inset-0 bottom-0 z-0 bg-[url('/investor-relations/new/investor-relation-contact-bg.webp')] bg-center bg-no-repeat bg-cover" />

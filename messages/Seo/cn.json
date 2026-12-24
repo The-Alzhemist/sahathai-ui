@@ -10,6 +10,7 @@
     },
     "Service": {
       "Title": "Sahathai | 服务",
+      "DetailTitle": "Sahathai | {name}",
       "Description": "提供高效的物流服务、安全的货物装卸以及量身定制的仓储解决方案。"
     },
     "Infrastructure": {

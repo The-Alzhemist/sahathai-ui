@@ -3,15 +3,41 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
+import { getCoverSize, getStrapiImageUrl } from '@/libs/util'
+import { HomeIntro, HomeIntroImageField } from '@/types/HomeIntro'
 
-const portraits = [
-  { src: '/home/new/home-portrait-1.webp', self: 'self-start' },
-  { src: '/home/new/home-portrait-2.webp', self: 'self-end' },
-  { src: '/home/new/home-portrait-3-2x.webp', self: 'self-start' },
-  { src: '/home/new/home-portrait-4.webp', self: 'self-end' },
+const FRAME_WIDTH = 153
+const FRAME_HEIGHT = 290
+
+// `src` is the built-in image, used while the CMS slot is empty
+const portraits: { field: HomeIntroImageField; src: string; self: string }[] = [
+  {
+    field: 'image1',
+    src: '/home/new/home-portrait-1.webp',
+    self: 'self-start',
+  },
+  {
+    field: 'image2',
+    src: '/home/new/home-portrait-2.webp',
+    self: 'self-end',
+  },
+  {
+    field: 'image3',
+    src: '/home/new/home-portrait-3-2x.webp',
+    self: 'self-start',
+  },
+  {
+    field: 'image4',
+    src: '/home/new/home-portrait-4.webp',
+    self: 'self-end',
+  },
 ]
 
-export const WhyChooseSahathai = () => {
+interface WhyChooseSahathaiProps {
+  homeIntro: HomeIntro | null
+}
+
+export const WhyChooseSahathai = ({ homeIntro }: WhyChooseSahathaiProps) => {
   const t = useTranslations('HomePage.About')
 
   return (
@@ -20,39 +46,54 @@ export const WhyChooseSahathai = () => {
         <div className='flex gap-4 items-center '>
           <div className='w-[40px] h-[3px] bg-red-400'></div>
           <span className='text-2xl text-blue-400 font-light'>
-            {t('title')}
+            {homeIntro?.heading?.trim() || t('title')}
           </span>
         </div>
-        <p className='!prompt border-black-6 font-light text-darkGray py-[8.5px] !leading-[29px] max-w-[247px]'>
-          {t('content')}
+        <p className='!prompt border-black-6 font-light text-darkGray py-[8.5px] !leading-[29px] max-w-[247px] whitespace-pre-line'>
+          {homeIntro?.content?.trim() || t('content')}
         </p>
       </div>
 
       <div className='flex gap-5 min-h-[340px] flex-wrap justify-center'>
-        {portraits.map((portrait, index) => (
-          <motion.div
-            key={portrait.src}
-            className={portrait.self}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            whileHover={{
-              scale: 1.05,
-              y: -8,
-              transition: { duration: 0.3 },
-            }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: index * 0.15 }}
-          >
-            <Image
-              className='rounded-[30px]'
-              src={portrait.src}
-              width={153}
-              height={290}
-              alt={`home-portrait-${index + 1}`}
-              unoptimized
-            />
-          </motion.div>
-        ))}
+        {portraits.map((portrait, index) => {
+          const image = homeIntro?.[portrait.field]
+          const defaultAlt = `home-portrait-${index + 1}`
+
+          return (
+            <motion.div
+              key={portrait.field}
+              className={portrait.self}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              whileHover={{
+                scale: 1.05,
+                y: -8,
+                transition: { duration: 0.3 },
+              }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+            >
+              {image ? (
+                <Image
+                  className='w-[153px] h-[290px] object-cover rounded-[30px]'
+                  src={getStrapiImageUrl(image.url)}
+                  {...getCoverSize(image, FRAME_WIDTH, FRAME_HEIGHT)}
+                  alt={image.alternativeText?.trim() || defaultAlt}
+                  quality={90}
+                />
+              ) : (
+                <Image
+                  className='rounded-[30px]'
+                  src={portrait.src}
+                  width={FRAME_WIDTH}
+                  height={FRAME_HEIGHT}
+                  alt={defaultAlt}
+                  unoptimized
+                />
+              )}
+            </motion.div>
+          )
+        })}
       </div>
     </section>
   )

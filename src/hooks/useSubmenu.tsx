@@ -7,9 +7,11 @@ import { ShippingIcon } from '@/components/icons/ShippingIcon'
 import { NewspaperIcon } from '@/components/icons/NewsIcon'
 
 import { ChartIcon } from '@/components/icons/ChartIcon'
+import { useServiceMenu } from '@/context/ServiceMenuContext'
 
 export function useSubmenu() {
   const t = useTranslations('Menu')
+  const services = useServiceMenu()
 
   const menus = useMemo(() => {
     return [
@@ -72,48 +74,12 @@ export function useSubmenu() {
             isExternalLink: false,
             isScroll: true,
           },
-          {
-            title: t('service.commercialDock'),
+          ...services.map(({ name, slug }) => ({
+            title: name,
             isExternalLink: false,
             isScroll: true,
-            pathname: `/services/commercial-dock`,
-          },
-          {
-            title: t('service.bargeServices'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/barge-services`,
-          },
-          {
-            title: t('service.containerHandling'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/container-handling`,
-          },
-          {
-            title: t('service.containerMaintenance'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/container-maintenance`,
-          },
-          {
-            title: t('service.groundContainerTransportationServices'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/ground-container-transportation-services`,
-          },
-          {
-            title: t('service.containerServices'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/container-services`,
-          },
-          {
-            title: t('service.serviceProviderImportExport'),
-            isExternalLink: false,
-            isScroll: true,
-            pathname: `/services/service-provider-import-export`,
-          },
+            pathname: `/services/${slug}`,
+          })),
         ],
       },
       {
@@ -253,7 +219,7 @@ export function useSubmenu() {
         ],
       },
     ]
-  }, [t])
+  }, [t, services])
 
   return {
     menus,

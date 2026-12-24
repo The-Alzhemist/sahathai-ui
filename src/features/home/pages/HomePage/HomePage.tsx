@@ -11,16 +11,22 @@ import ContactUs from '@/components/ContactUs/ContactUs'
 import HomePageNews from '@/features/home/pages/HomePage/components/News'
 import { HomePageProps } from '@/features/home/pages/HomePage/withHomePage'
 
-export function HomePage({ params, contactFormInfo }: HomePageProps) {
+export function HomePage({
+  params,
+  contactFormInfo,
+  homeIntro,
+  homeHighlight,
+  homeSubsidiary,
+}: HomePageProps) {
   return (
     <main>
       <Banner />
-      <About />
+      <About homeIntro={homeIntro} />
       <License params={params} />
       <Service params={params} />
       <HomePageNews params={params} />
-      <Highlight />
-      <OurSubsidiaries />
+      <Highlight homeHighlight={homeHighlight} />
+      <OurSubsidiaries homeSubsidiary={homeSubsidiary} />
       <ContactUs
         className='mt-[94px] mb-[111px]'
         contactFormInfo={contactFormInfo}

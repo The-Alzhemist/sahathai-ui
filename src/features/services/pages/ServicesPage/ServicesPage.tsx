@@ -11,12 +11,20 @@ import { AnimatePresence } from 'framer-motion'
 import { Animation } from '@/components/Animation'
 import { useNavigationTick } from '@/context/NavigationTickContext'
 import { ContactFormInfo } from '@/types/ContactFormInfo'
+import { ServiceListItem } from '@/types/ServiceListItem'
+import { ServicesHeading } from '@/types/ServicesHeading'
 
 export interface ServicesPageProps {
   contactFormInfo: ContactFormInfo | null
+  servicesHeading: ServicesHeading | null
+  services: ServiceListItem[]
 }
 
-export function ServicesPage({ contactFormInfo }: ServicesPageProps) {
+export function ServicesPage({
+  contactFormInfo,
+  servicesHeading,
+  services,
+}: ServicesPageProps) {
   const { tick } = useNavigationTick()
 
   return (
@@ -26,8 +34,11 @@ export function ServicesPage({ contactFormInfo }: ServicesPageProps) {
           <Menu />
 
           <SwiperVertical />
-          <ComprehensiveCommercialPortServices />
-          <InventoryManagementServices />
+          <ComprehensiveCommercialPortServices
+            servicesHeading={servicesHeading}
+            services={services}
+          />
+          <InventoryManagementServices servicesHeading={servicesHeading} />
           <ContactUs
             className='pt-[80px] pb-[114px]'
             contactFormInfo={contactFormInfo}

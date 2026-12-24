@@ -16,14 +16,7 @@
       "contactUs": "ติดต่อเรา"
     },
     "service": {
-      "title": "บริการ",
-      "commercialDock": "ท่าเทียบเรือเชิงพาณิชย์",
-      "bargeServices": "บริการเรือบาร์จ",
-      "containerHandling": "ขนถ่าย Container  |  CFS LCL",
-      "containerMaintenance": "ซ่อมบำรุงตู้คอนเทนเนอร์",
-      "groundContainerTransportationServices": "บริการขนส่งตู้คอนเทนเนอร์ทางบก",
-      "containerServices": "บริการพื้นที่จัดเก็บตู้คอนเทนเนอร์และคลังสินค้า",
-      "serviceProviderImportExport": "ผู้บริการเป็นตัวแทนผู้นำเข้าและส่งออก"
+      "title": "บริการ"
     },
     "home": {
       "title": "หน้าแรก"

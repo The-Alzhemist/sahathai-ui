@@ -20,6 +20,8 @@ import 'react-toastify/dist/ReactToastify.css'
 import CookieConsentFloatingBar from '@/components/CookieConsentFloatingBar/CookieConsentFloatingBar'
 import { ScrollVisibleProvider } from '@/context/ScrollVisibleContext'
 import { NavigationTickProvider } from '@/context/NavigationTickContext'
+import { ServiceMenuProvider } from '@/context/ServiceMenuContext'
+import { getServiceList } from '@/libs/serviceList'
 
 import { BannerPopup } from '@/components/BannerPopup/BannerPopup'
 import ScrollToTopButton from '@/components/ScrollToTop/ScrollToTop'
@@ -48,7 +50,11 @@ export default async function LocaleLayout({
   params: { locale: LocaleEnum }
 }>) {
   unstable_setRequestLocale(locale)
-  const messages = await getMessages()
+  const [messages, services] = await Promise.all([
+    getMessages(),
+    getServiceList(locale),
+  ])
+  const serviceMenu = services.map(({ slug, name }) => ({ slug, name }))
 
   return (
     <html lang={locale}>
@@ -61,19 +67,21 @@ export default async function LocaleLayout({
       </head>
       <body>
         <NextIntlClientProvider messages={messages}>
-          <ScrollVisibleProvider>
-            <NavigationTickProvider>
-              <Header />
+          <ServiceMenuProvider services={serviceMenu}>
+            <ScrollVisibleProvider>
+              <NavigationTickProvider>
+                <Header />
 
-              {children}
-              <Footer />
-              <BannerPopup locale={locale} />
-              <ToastContainer />
-              <GoogleTagManager gtmId={process.env.GTM_STAGING!} />
-              <CookieConsentFloatingBar />
-              <ScrollToTopButton />
-            </NavigationTickProvider>
-          </ScrollVisibleProvider>
+                {children}
+                <Footer />
+                <BannerPopup locale={locale} />
+                <ToastContainer />
+                <GoogleTagManager gtmId={process.env.GTM_STAGING!} />
+                <CookieConsentFloatingBar />
+                <ScrollToTopButton />
+              </NavigationTickProvider>
+            </ScrollVisibleProvider>
+          </ServiceMenuProvider>
         </NextIntlClientProvider>
       </body>
     </html>

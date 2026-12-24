@@ -2,11 +2,28 @@ import { HomePage } from '@/features/home/pages/HomePage'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
+import { getHomeIntro } from '@/libs/strapi/homeIntro'
+import { getHomeHighlight } from '@/libs/strapi/homeHighlight'
+import { getHomeSubsidiary } from '@/libs/strapi/homeSubsidiary'
 
 export default async function Home({ params }: { params: { locale: string } }) {
-  const contactFormInfo = await getContactFormInfo(params.locale)
+  const [contactFormInfo, homeIntro, homeHighlight, homeSubsidiary] =
+    await Promise.all([
+      getContactFormInfo(params.locale),
+      getHomeIntro(params.locale),
+      getHomeHighlight(params.locale),
+      getHomeSubsidiary(params.locale),
+    ])
 
-  return <HomePage params={params} contactFormInfo={contactFormInfo} />
+  return (
+    <HomePage
+      params={params}
+      contactFormInfo={contactFormInfo}
+      homeIntro={homeIntro}
+      homeHighlight={homeHighlight}
+      homeSubsidiary={homeSubsidiary}
+    />
+  )
 }
 
 export async function generateMetadata({
