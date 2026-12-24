@@ -62,7 +62,7 @@ export function GuidelinePanel({ tab }: { tab: GuidelineTab }) {
                   {label}
                 </span>
               )}
-              <span>{text}</span>
+              <span className='whitespace-pre-line'>{text}</span>
             </li>
           ))}
         </ul>
@@ -71,7 +71,9 @@ export function GuidelinePanel({ tab }: { tab: GuidelineTab }) {
       {box && (
         <div className='flex flex-wrap items-center gap-2 border rounded-md px-3 py-2'>
           {box.text && (
-            <span className='text-sm text-gray-600'>{box.text}</span>
+            <span className='text-sm text-gray-600 whitespace-pre-line'>
+              {box.text}
+            </span>
           )}
           {box.linkUrl ? (
             <a
