@@ -3,12 +3,17 @@ import { OurSubsidiariesCardProps } from './interface'
 
 export function OurSubsidiariesCard({
   imageUrl,
-  width,
-  height,
+  alt,
 }: OurSubsidiariesCardProps) {
   return (
     <div className='w-[160px] h-[170px] flex justify-center items-center border-background border-t-[10px] bg-white'>
-      <Image src={imageUrl} width={width} height={height} alt='' />
+      <Image
+        className='w-[110px] h-[62px] object-contain'
+        src={imageUrl}
+        width={110}
+        height={62}
+        alt={alt}
+      />
     </div>
   )
 }

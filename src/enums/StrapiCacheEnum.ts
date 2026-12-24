@@ -27,4 +27,5 @@ export enum StrapiRevalidateTag {
   ContactFormInfo = 'contact-form-info:contact-form-info',
   HomeIntro = 'home-intro:home-intro',
   HomeHighlight = 'home-highlight:home-highlight',
+  HomeSubsidiary = 'home-subsidiary:home-subsidiary',
 }
