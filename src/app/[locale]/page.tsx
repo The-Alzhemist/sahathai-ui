@@ -3,11 +3,13 @@ import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getHomeIntro } from '@/libs/strapi/homeIntro'
+import { getHomeHighlight } from '@/libs/strapi/homeHighlight'
 
 export default async function Home({ params }: { params: { locale: string } }) {
-  const [contactFormInfo, homeIntro] = await Promise.all([
+  const [contactFormInfo, homeIntro, homeHighlight] = await Promise.all([
     getContactFormInfo(params.locale),
     getHomeIntro(params.locale),
+    getHomeHighlight(params.locale),
   ])
 
   return (
@@ -15,6 +17,7 @@ export default async function Home({ params }: { params: { locale: string } }) {
       params={params}
       contactFormInfo={contactFormInfo}
       homeIntro={homeIntro}
+      homeHighlight={homeHighlight}
     />
   )
 }

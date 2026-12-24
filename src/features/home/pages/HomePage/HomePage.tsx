@@ -15,6 +15,7 @@ export function HomePage({
   params,
   contactFormInfo,
   homeIntro,
+  homeHighlight,
 }: HomePageProps) {
   return (
     <main>
@@ -23,7 +24,7 @@ export function HomePage({
       <License params={params} />
       <Service params={params} />
       <HomePageNews params={params} />
-      <Highlight />
+      <Highlight homeHighlight={homeHighlight} />
       <OurSubsidiaries />
       <ContactUs
         className='mt-[94px] mb-[111px]'
