@@ -53,9 +53,9 @@ const cards: {
   },
 ]
 
-// Always an image tag, never inlined: an uploaded SVG can contain scripts, and
-// browsers do not run them inside an image. `unoptimized` serves the file as is,
-// so SVG works without turning on dangerouslyAllowSVG.
+// PNG or WebP; the CMS blocks SVG uploads because an SVG can contain scripts.
+// Keep this an image tag and never inline the file: browsers do not run scripts
+// inside an image, so an SVG that gets through anyway stays harmless.
 function CmsIcon({ icon }: { icon: MediaType }) {
   return (
     <Image
