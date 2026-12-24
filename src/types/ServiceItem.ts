@@ -1,5 +1,13 @@
 import { MediaType } from './MediaType'
 
+// Repeatable component: any number per service, in display order
+export type ServiceItemSection = {
+  id: number
+  title: string | null
+  image: MediaType | null
+  content: string | null
+}
+
 // Entry of the CMS collection `service-item`: one service in the menu, on
 // /services and at /services/{slug}. Not the same as Service, the home page cards.
 export type ServiceItem = {
@@ -12,10 +20,5 @@ export type ServiceItem = {
   logos: MediaType[] | null
   cardImage: MediaType | null
   cardText: string | null
-  section1Title: string | null
-  section1Image: MediaType | null
-  section1Content: string | null
-  section2Title: string | null
-  section2Image: MediaType | null
-  section2Content: string | null
+  sections: ServiceItemSection[] | null
 }

@@ -4,7 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { getServiceItems } from '@/libs/strapi/serviceItem'
 import { getStrapiImageUrl } from '@/libs/util'
 import { MediaType } from '@/types/MediaType'
-import { ServiceItem } from '@/types/ServiceItem'
+import { ServiceItem, ServiceItemSection } from '@/types/ServiceItem'
 import {
   ServiceImage,
   ServiceListItem,
@@ -26,13 +26,9 @@ export const getServiceList = cache(
 function toServiceListItem(item: ServiceItem): ServiceListItem {
   const cardImage = toServiceImage(item.cardImage)
   const cardText = item.cardText?.trim() || ''
-  const section2: ServiceSection = {
-    title: item.section2Title?.trim() || '',
-    image: toServiceImage(item.section2Image),
-    contents: toParagraphs(item.section2Content),
-  }
-  const hasSection2 =
-    !!section2.title || !!section2.image || section2.contents.length > 0
+  const [firstSection, ...otherSections] = (item.sections ?? []).map(
+    toServiceSection
+  )
 
   return {
     slug: item.slug,
@@ -41,13 +37,26 @@ function toServiceListItem(item: ServiceItem): ServiceListItem {
     cardImage,
     cardText,
     sections: [
+      // Always shown: what it lacks comes from the card
       {
-        title: item.section1Title?.trim() || '',
-        image: toServiceImage(item.section1Image) ?? cardImage,
-        contents: toParagraphs(item.section1Content?.trim() || cardText),
+        title: firstSection?.title ?? '',
+        image: firstSection?.image ?? cardImage,
+        contents: firstSection?.contents.length
+          ? firstSection.contents
+          : toParagraphs(cardText),
       },
-      ...(hasSection2 ? [section2] : []),
+      ...otherSections.filter(
+        ({ title, image, contents }) => title || image || contents.length
+      ),
     ],
+  }
+}
+
+function toServiceSection(section: ServiceItemSection): ServiceSection {
+  return {
+    title: section.title?.trim() || '',
+    image: toServiceImage(section.image),
+    contents: toParagraphs(section.content),
   }
 }
 

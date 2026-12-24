@@ -7,6 +7,10 @@ import { StrapiRevalidateTag } from '@/enums/StrapiCacheEnum'
 // the whole site waiting
 const TIMEOUT_MS = 3000
 
+// populate=* stops at one level, which leaves out the images of the sections
+const POPULATE =
+  'populate[logos]=true&populate[cardImage]=true&populate[sections][populate]=image'
+
 // Returns null when the CMS has no services for this locale or cannot be
 // reached. Use getServiceList, which adds the built-in services for that case.
 export async function getServiceItems(
@@ -27,7 +31,7 @@ async function fetchServiceItems(
 ): Promise<ServiceItem[] | null> {
   const res = await fetchStrapi(
     l =>
-      `${process.env.NEXT_PUBLIC_STRAPI_BASE_URL}/api/service-items?status=published&locale=${l}&sort=order:asc&pagination[pageSize]=100&populate=*`,
+      `${process.env.NEXT_PUBLIC_STRAPI_BASE_URL}/api/service-items?status=published&locale=${l}&sort=order:asc&pagination[pageSize]=100&${POPULATE}`,
     locale,
     {
       signal: AbortSignal.timeout(TIMEOUT_MS),
