@@ -6,7 +6,10 @@ type HomeIntroCards = Record<
   `card${HomeIntroCardNumber}Title` | `card${HomeIntroCardNumber}Content`,
   string | null
 > &
-  Record<`card${HomeIntroCardNumber}Image`, MediaType | null>
+  Record<
+    `card${HomeIntroCardNumber}Image` | `card${HomeIntroCardNumber}Icon`,
+    MediaType | null
+  >
 
 export type HomeIntro = HomeIntroCards & {
   id: number

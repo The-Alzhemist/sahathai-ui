@@ -10,9 +10,11 @@ import { WorldIcon } from '@/components/icons/WorldIcon'
 import Image from 'next/image'
 import React from 'react'
 import { HomeIntro, HomeIntroCardNumber } from '@/types/HomeIntro'
+import { MediaType } from '@/types/MediaType'
+import { getStrapiImageUrl } from '@/libs/util'
 
-// Texts and images can be replaced from the CMS (card1..card5); the message key
-// and imageUrl are the built-in values used while a CMS field is empty
+// Everything can be replaced from the CMS (card1..card5); these are the built-in
+// values used while a CMS field is empty
 const cards: {
   number: HomeIntroCardNumber
   messageKey: string
@@ -51,6 +53,22 @@ const cards: {
   },
 ]
 
+// Always an image tag, never inlined: an uploaded SVG can contain scripts, and
+// browsers do not run them inside an image. `unoptimized` serves the file as is,
+// so SVG works without turning on dangerouslyAllowSVG.
+function CmsIcon({ icon }: { icon: MediaType }) {
+  return (
+    <Image
+      className='w-[30px] h-[30px] object-contain'
+      src={getStrapiImageUrl(icon.url)}
+      width={30}
+      height={30}
+      alt=''
+      unoptimized
+    />
+  )
+}
+
 interface AboutProps {
   homeIntro: HomeIntro | null
 }
@@ -87,22 +105,26 @@ export function About({ homeIntro }: AboutProps) {
             priority
           />
           <div className='max-w-[1040px] flex flex-wrap gap-x-[25px] gap-y-[45px] justify-center'>
-            {cards.map(({ number, messageKey, imageUrl, icon }) => (
-              <AboutCard
-                key={number}
-                title={
-                  homeIntro?.[`card${number}Title`]?.trim() ||
-                  t(`${messageKey}.title`)
-                }
-                content={
-                  homeIntro?.[`card${number}Content`]?.trim() ||
-                  t(`${messageKey}.content`)
-                }
-                image={homeIntro?.[`card${number}Image`]}
-                imageUrl={imageUrl}
-                icon={icon}
-              />
-            ))}
+            {cards.map(({ number, messageKey, imageUrl, icon }) => {
+              const cmsIcon = homeIntro?.[`card${number}Icon`]
+
+              return (
+                <AboutCard
+                  key={number}
+                  title={
+                    homeIntro?.[`card${number}Title`]?.trim() ||
+                    t(`${messageKey}.title`)
+                  }
+                  content={
+                    homeIntro?.[`card${number}Content`]?.trim() ||
+                    t(`${messageKey}.content`)
+                  }
+                  image={homeIntro?.[`card${number}Image`]}
+                  imageUrl={imageUrl}
+                  icon={cmsIcon ? <CmsIcon icon={cmsIcon} /> : icon}
+                />
+              )
+            })}
           </div>
         </div>
       </div>
