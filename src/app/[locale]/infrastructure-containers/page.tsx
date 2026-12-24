@@ -2,20 +2,27 @@ import { InfrastructureContainersPage } from '@/features/infrastructureContainer
 import { getTranslations } from 'next-intl/server'
 import { getMachineries } from '@/libs/strapi/machinery'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
+import { getInnovationSection } from '@/libs/innovationSection'
+import { getGuidelineSection } from '@/libs/guidelineSection'
 
 export default async function InfrastructureContainers({
   params: { locale },
 }: {
   params: { locale: string }
 }) {
-  const [machineryResponse, contactFormInfo] = await Promise.all([
-    getMachineries(locale),
-    getContactFormInfo(locale),
-  ])
+  const [machineryResponse, contactFormInfo, innovation, guidelines] =
+    await Promise.all([
+      getMachineries(locale),
+      getContactFormInfo(locale),
+      getInnovationSection(locale),
+      getGuidelineSection(locale),
+    ])
 
   return (
     <InfrastructureContainersPage
       machineryData={machineryResponse.data}
+      innovation={innovation}
+      guidelines={guidelines}
       contactFormInfo={contactFormInfo}
     />
   )

@@ -30,4 +30,7 @@ export enum StrapiRevalidateTag {
   HomeSubsidiary = 'home-subsidiary:home-subsidiary',
   ServicesHeading = 'services-heading:services-heading',
   ServiceItem = 'service-item:service-item-list',
+  LogisticInnovation = 'logistic-innovation:logistic-innovation',
+  GuidelineHeading = 'guideline-heading:guideline-heading',
+  OperationGuideline = 'operation-guideline:operation-guideline-list',
 }

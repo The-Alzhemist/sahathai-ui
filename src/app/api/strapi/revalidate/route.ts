@@ -282,6 +282,45 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
 
+  if (uid === 'api::logistic-innovation.logistic-innovation') {
+    if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
+
+    console.log(
+      `------ Revalidate tag: ${StrapiRevalidateTag.LogisticInnovation} ------`
+    )
+    revalidateTag(StrapiRevalidateTag.LogisticInnovation)
+
+    return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
+  }
+
+  if (uid === 'api::guideline-heading.guideline-heading') {
+    if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
+
+    console.log(
+      `------ Revalidate tag: ${StrapiRevalidateTag.GuidelineHeading} ------`
+    )
+    revalidateTag(StrapiRevalidateTag.GuidelineHeading)
+
+    return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
+  }
+
+  if (uid === 'api::operation-guideline.operation-guideline') {
+    if (!event || !DELETABLE_EVENTS.includes(event)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
+
+    console.log(
+      `------ Revalidate tag: ${StrapiRevalidateTag.OperationGuideline} ------`
+    )
+    revalidateTag(StrapiRevalidateTag.OperationGuideline)
+
+    return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
+  }
+
   if (uid === 'api::machinery.machinery') {
     if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
       return NextResponse.json({ ok: true, skipped: true })

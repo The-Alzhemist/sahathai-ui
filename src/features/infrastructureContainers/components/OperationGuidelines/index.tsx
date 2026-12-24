@@ -1,48 +1,21 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
-import { useTranslations } from 'next-intl'
 
 import { Animation } from '@/components/Animation'
 import { Tabs } from '../Tabs'
 import { Tab } from '../Tabs/Tab'
-import { TabType } from './interface'
-import RequestPermissionContact from '@/features/infrastructureContainers/components/OperationGuidelines/components/RequestPermissionContact'
+import { GuidelinePanel } from './GuidelinePanel'
+import { GuidelineSection } from '@/types/InfrastructureSections'
 
-import DockingInfo from '@/features/infrastructureContainers/components/OperationGuidelines/components/DockingInfo'
-import OperatingHours from '@/features/infrastructureContainers/components/OperationGuidelines/components/OperatingHours'
-import CfsGoods from '@/features/infrastructureContainers/components/OperationGuidelines/components/CfsGoods'
-import RegulationsCargoShips from '@/features/infrastructureContainers/components/OperationGuidelines/components/RegulationsCargoShips'
-import SafetyRegulations from '@/features/infrastructureContainers/components/OperationGuidelines/components/SafetyRegulations'
-import HazardousGoods from '@/features/infrastructureContainers/components/OperationGuidelines/components/HazardousGoods'
-import ResponsibilityScope from '@/features/infrastructureContainers/components/OperationGuidelines/components/ResponsibilityScope'
-import DocumentProcess from '@/features/infrastructureContainers/components/OperationGuidelines/components/DocumentProcess'
-import ServiceProcess from '@/features/infrastructureContainers/components/OperationGuidelines/components/ServiceProcess'
-import BookingProcess from '@/features/infrastructureContainers/components/OperationGuidelines/components/BookingProcess'
-
-export function OperationGuidelines() {
-  const t = useTranslations('InfrastructureContainersPage.OperationGuidelines')
+export function OperationGuidelines({
+  guidelines: { title, tabs },
+}: {
+  guidelines: GuidelineSection
+}) {
   const sectionRef = useRef<HTMLElement>(null)
-  const [activeTab, setActive] = useState<TabType>('docking')
-
-  const tabs: { key: TabType; title: string }[] = [
-    { key: 'docking', title: t('docking.title') },
-    { key: 'operatingHours', title: t('operatingHours.title') },
-    { key: 'cfsLcl', title: t('cfsLcl.title') },
-    { key: 'responsibilityScope', title: t('responsibilityScope.title') },
-    { key: 'regulationsCargoShips', title: t('regulationsCargoShips.title') },
-    { key: 'safetyRegulations', title: t('safetyRegulations.title') },
-    { key: 'hazardousGoods', title: t('hazardousGoods.title') },
-    {
-      key: 'requestPermissionContact',
-      title: t('requestPermissionContact.title'),
-    },
-    {
-      key: 'documentSubmissionProcess',
-      title: t('documentSubmissionProcess.title'),
-    },
-    { key: 'bookingProcess', title: t('bookingProcess.title') },
-    { key: 'serviceCharge', title: t('serviceCharge.title') },
-  ]
+  const [activeSlug, setActiveSlug] = useState(tabs[0]?.slug)
+  // The open tab can disappear when an editor removes it
+  const activeTab = tabs.find(({ slug }) => slug === activeSlug) ?? tabs[0]
 
   useEffect(() => {
     // The browser restores the scroll position from before a refresh, which
@@ -102,9 +75,8 @@ export function OperationGuidelines() {
         return
       }
 
-      const validKeys = tabs.map(t => t.key)
-      if (hash && validKeys.includes(hash as TabType)) {
-        setActive(hash as TabType)
+      if (tabs.some(({ slug }) => slug === hash)) {
+        setActiveSlug(hash)
         scrollToSection()
       }
     }
@@ -124,9 +96,9 @@ export function OperationGuidelines() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  function onTabChange(value: TabType) {
-    setActive(value)
-    window.location.hash = value
+  function onTabChange(slug: string) {
+    setActiveSlug(slug)
+    window.location.hash = slug
   }
 
   return (
@@ -140,34 +112,24 @@ export function OperationGuidelines() {
 
       {/* content */}
       <Animation className='relative  max-w-[1040px] my-[90px] w-full mx-auto px-5'>
-        <h1 className='headline-2 text-center text-navy'>{t('title')}</h1>
+        <h1 className='headline-2 text-center text-navy'>{title}</h1>
         <section className='w-full flex flex-col md:flex-row gap-5  p-5 mt-[20px] shadow-2 rounded-[20px] bg-[#eeeeee]'>
           <Tabs className='flex overflow-auto md:block w-full md:w-[200px] shrink-0 gap-2'>
-            {tabs.map(({ key, title }) => (
+            {tabs.map(tab => (
               <Tab
-                key={key}
-                isActive={activeTab === key}
-                onClick={() => onTabChange(key)}
+                key={tab.slug}
+                isActive={tab === activeTab}
+                onClick={() => onTabChange(tab.slug)}
               >
-                {title}
+                {tab.title}
               </Tab>
             ))}
           </Tabs>
 
-          <div className=' p-5 bg-white rounded-[10px] h-[800px] overflow-y-auto'>
-            {activeTab === 'docking' && <DockingInfo />}
-            {activeTab === 'operatingHours' && <OperatingHours />}
-            {activeTab === 'cfsLcl' && <CfsGoods />}
-            {activeTab === 'responsibilityScope' && <ResponsibilityScope />}
-            {activeTab === 'regulationsCargoShips' && <RegulationsCargoShips />}
-            {activeTab === 'safetyRegulations' && <SafetyRegulations />}
-            {activeTab === 'hazardousGoods' && <HazardousGoods />}
-            {activeTab === 'requestPermissionContact' && (
-              <RequestPermissionContact />
+          <div className='md:flex-1 min-w-0 p-5 bg-white rounded-[10px] h-[800px] overflow-y-auto'>
+            {activeTab && (
+              <GuidelinePanel key={activeTab.slug} tab={activeTab} />
             )}
-            {activeTab === 'documentSubmissionProcess' && <DocumentProcess />}
-            {activeTab === 'bookingProcess' && <BookingProcess />}
-            {activeTab === 'serviceCharge' && <ServiceProcess />}
           </div>
         </section>
       </Animation>
