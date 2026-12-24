@@ -25,4 +25,5 @@ export enum StrapiRevalidateTag {
   Machinery = 'machinery:machinery-list',
   VisionMission = 'vision-mission:vision-mission',
   ContactFormInfo = 'contact-form-info:contact-form-info',
+  HomeIntro = 'home-intro:home-intro',
 }

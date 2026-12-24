@@ -9,7 +9,13 @@ import { ContainerIcon } from '@/components/icons/ContainerIcon'
 import { WorldIcon } from '@/components/icons/WorldIcon'
 import Image from 'next/image'
 import React from 'react'
-export function About() {
+import { HomeIntro } from '@/types/HomeIntro'
+
+interface AboutProps {
+  homeIntro: HomeIntro | null
+}
+
+export function About({ homeIntro }: AboutProps) {
   const t = useTranslations('HomePage.About')
   const tBanner = useTranslations('HomePage.Banner')
 
@@ -20,13 +26,15 @@ export function About() {
       <div className='relative pt-[100px]'>
         <section className='max-w-[1040px] mx-auto flex  flex-col md:flex-row items-center gap-x-2 mb-10'>
           <div className='text-[48px] font-medium'>
-            <span className='text-blue-300'>{tBanner('title')}</span>
+            <span className='text-blue-300'>
+              {homeIntro?.title?.trim() || tBanner('title')}
+            </span>
           </div>
           <div className='text-[32px] font-light text-red-400'>
-            {tBanner('subTitle')}
+            {homeIntro?.subTitle?.trim() || tBanner('subTitle')}
           </div>
         </section>
-        <WhyChooseSahathai />
+        <WhyChooseSahathai homeIntro={homeIntro} />
         <div
           className='relative flex justify-center mt-[72px] w-full  z-10 py-[90px] bg-no-repeat bg-cover'
           style={{}}
