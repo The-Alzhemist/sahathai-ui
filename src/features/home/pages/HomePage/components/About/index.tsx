@@ -9,7 +9,47 @@ import { ContainerIcon } from '@/components/icons/ContainerIcon'
 import { WorldIcon } from '@/components/icons/WorldIcon'
 import Image from 'next/image'
 import React from 'react'
-import { HomeIntro } from '@/types/HomeIntro'
+import { HomeIntro, HomeIntroCardNumber } from '@/types/HomeIntro'
+
+// Texts and images can be replaced from the CMS (card1..card5); the message key
+// and imageUrl are the built-in values used while a CMS field is empty
+const cards: {
+  number: HomeIntroCardNumber
+  messageKey: string
+  imageUrl: string
+  icon: React.ReactNode
+}[] = [
+  {
+    number: 1,
+    messageKey: 'comprehensiveService',
+    imageUrl: '/home/new/sustain-1-2x.webp',
+    icon: <BuildingIcon width={'30'} height={'30'} />,
+  },
+  {
+    number: 2,
+    messageKey: 'globalTransportationNetwork',
+    imageUrl: '/home/new/sustain-2-2x.webp',
+    icon: <ScaleIcon className='text-white' width={'30'} height={'30'} />,
+  },
+  {
+    number: 3,
+    messageKey: 'worldClassStandards',
+    imageUrl: '/home/new/sustain-3-2x.webp',
+    icon: <RoadIcon width={'30'} height={'30'} />,
+  },
+  {
+    number: 4,
+    messageKey: 'convenientLocation',
+    imageUrl: '/home/new/sustain-4-2x-new.webp',
+    icon: <ContainerIcon width={'30'} height={'30'} />,
+  },
+  {
+    number: 5,
+    messageKey: 'coversAllNeeds',
+    imageUrl: '/home/new/sustain-5-2x-new.webp',
+    icon: <WorldIcon width={'34'} height={'34'} />,
+  },
+]
 
 interface AboutProps {
   homeIntro: HomeIntro | null
@@ -47,38 +87,22 @@ export function About({ homeIntro }: AboutProps) {
             priority
           />
           <div className='max-w-[1040px] flex flex-wrap gap-x-[25px] gap-y-[45px] justify-center'>
-            <AboutCard
-              title={t('comprehensiveService.title')}
-              content={t('comprehensiveService.content')}
-              imageUrl='/home/new/sustain-1-2x.webp'
-              icon={<BuildingIcon width={'30'} height={'30'} />}
-            />
-            <AboutCard
-              title={t('globalTransportationNetwork.title')}
-              content={t('globalTransportationNetwork.content')}
-              imageUrl='/home/new/sustain-2-2x.webp'
-              icon={
-                <ScaleIcon className='text-white' width={'30'} height={'30'} />
-              }
-            />
-            <AboutCard
-              title={t('worldClassStandards.title')}
-              content={t('worldClassStandards.content')}
-              imageUrl='/home/new/sustain-3-2x.webp'
-              icon={<RoadIcon width={'30'} height={'30'} />}
-            />
-            <AboutCard
-              title={t('convenientLocation.title')}
-              content={t('convenientLocation.content')}
-              imageUrl='/home/new/sustain-4-2x-new.webp'
-              icon={<ContainerIcon width={'30'} height={'30'} />}
-            />
-            <AboutCard
-              title={t('coversAllNeeds.title')}
-              content={t('coversAllNeeds.content')}
-              imageUrl='/home/new/sustain-5-2x-new.webp'
-              icon={<WorldIcon width={'34'} height={'34'} />}
-            />
+            {cards.map(({ number, messageKey, imageUrl, icon }) => (
+              <AboutCard
+                key={number}
+                title={
+                  homeIntro?.[`card${number}Title`]?.trim() ||
+                  t(`${messageKey}.title`)
+                }
+                content={
+                  homeIntro?.[`card${number}Content`]?.trim() ||
+                  t(`${messageKey}.content`)
+                }
+                image={homeIntro?.[`card${number}Image`]}
+                imageUrl={imageUrl}
+                icon={icon}
+              />
+            ))}
           </div>
         </div>
       </div>

@@ -1,6 +1,14 @@
 import { MediaType } from './MediaType'
 
-export type HomeIntro = {
+export type HomeIntroCardNumber = 1 | 2 | 3 | 4 | 5
+
+type HomeIntroCards = Record<
+  `card${HomeIntroCardNumber}Title` | `card${HomeIntroCardNumber}Content`,
+  string | null
+> &
+  Record<`card${HomeIntroCardNumber}Image`, MediaType | null>
+
+export type HomeIntro = HomeIntroCards & {
   id: number
   documentId: string
   locale: string

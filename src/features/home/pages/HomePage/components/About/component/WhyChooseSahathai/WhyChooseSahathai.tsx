@@ -3,9 +3,8 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { getStrapiImageUrl } from '@/libs/util'
+import { getCoverSize, getStrapiImageUrl } from '@/libs/util'
 import { HomeIntro, HomeIntroImageField } from '@/types/HomeIntro'
-import { MediaType } from '@/types/MediaType'
 
 const FRAME_WIDTH = 153
 const FRAME_HEIGHT = 290
@@ -33,20 +32,6 @@ const portraits: { field: HomeIntroImageField; src: string; self: string }[] = [
     self: 'self-end',
   },
 ]
-
-// Smallest size with the image's own aspect ratio that covers the frame.
-// next/image picks the file by width only, so passing the frame width would
-// make a landscape image too short for the frame, and blurry once cropped.
-function getCoverSize({ width, height }: MediaType) {
-  if (!width || !height) return { width: FRAME_WIDTH, height: FRAME_HEIGHT }
-
-  const scale = Math.max(FRAME_WIDTH / width, FRAME_HEIGHT / height)
-
-  return {
-    width: Math.ceil(width * scale),
-    height: Math.ceil(height * scale),
-  }
-}
 
 interface WhyChooseSahathaiProps {
   homeIntro: HomeIntro | null
@@ -92,7 +77,7 @@ export const WhyChooseSahathai = ({ homeIntro }: WhyChooseSahathaiProps) => {
                 <Image
                   className='w-[153px] h-[290px] object-cover rounded-[30px]'
                   src={getStrapiImageUrl(image.url)}
-                  {...getCoverSize(image)}
+                  {...getCoverSize(image, FRAME_WIDTH, FRAME_HEIGHT)}
                   alt={image.alternativeText?.trim() || defaultAlt}
                   quality={90}
                 />

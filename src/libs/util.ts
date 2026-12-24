@@ -35,3 +35,23 @@ export const getStrapiImageUrl = (imagePath: string) =>
   imagePath.startsWith('http')
     ? imagePath
     : `${process.env.NEXT_PUBLIC_STRAPI_BASE_URL}${imagePath}`
+
+// Smallest size with the image's own aspect ratio that covers the frame.
+// next/image picks the file by width only, so asking for the frame width would
+// make a landscape image too short for the frame, and blurry once cropped.
+export const getCoverSize = (
+  image: { width: number | null; height: number | null },
+  frameWidth: number,
+  frameHeight: number
+) => {
+  if (!image.width || !image.height) {
+    return { width: frameWidth, height: frameHeight }
+  }
+
+  const scale = Math.max(frameWidth / image.width, frameHeight / image.height)
+
+  return {
+    width: Math.ceil(image.width * scale),
+    height: Math.ceil(image.height * scale),
+  }
+}

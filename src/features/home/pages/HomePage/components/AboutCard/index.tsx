@@ -4,12 +4,27 @@ import { useRef } from 'react'
 import { useInView } from 'framer-motion'
 
 import { AboutCardProps } from './interface'
-import { cn } from '@/libs/util'
+import { cn, getCoverSize, getStrapiImageUrl } from '@/libs/util'
 
-export function AboutCard({ title, content, imageUrl,icon
-                            }: AboutCardProps) {
+// Largest size of the image frame: the card's max width x 70%
+const FRAME_WIDTH = 310
+const FRAME_HEIGHT = 217
+
+// Enough for every built-in image to cover the frame
+const BUILT_IN_IMAGE_WIDTH = 340
+
+export function AboutCard({
+  title,
+  content,
+  image,
+  imageUrl,
+  icon,
+}: AboutCardProps) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true })
+  const imageWidth = image
+    ? getCoverSize(image, FRAME_WIDTH, FRAME_HEIGHT).width
+    : BUILT_IN_IMAGE_WIDTH
 
   return (
     <div
@@ -23,8 +38,13 @@ export function AboutCard({ title, content, imageUrl,icon
     >
       <div className='w-full relative'>
         <div className='relative pt-[70%] w-full '>
-          <Image src={imageUrl} fill alt='' />
-
+          <Image
+            className='object-cover'
+            src={image ? getStrapiImageUrl(image.url) : imageUrl}
+            fill
+            sizes={`${imageWidth}px`}
+            alt={image?.alternativeText?.trim() || ''}
+          />
         </div>
       </div>
       <div className='relative'>
