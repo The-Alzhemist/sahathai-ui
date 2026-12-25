@@ -11,6 +11,11 @@
     "notFound": {
       "title": "Page not found",
       "description": "This page may have been moved or removed, or the link is incorrect."
+    },
+    "error": {
+      "title": "Something went wrong",
+      "description": "We can’t show this page right now. Please try again.",
+      "retry": "Try again"
     }
   }
 }
