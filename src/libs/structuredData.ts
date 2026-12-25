@@ -21,7 +21,7 @@ export function getArticleJsonLd(article: NewsDataType) {
     headline: article.title,
     description: article.shortDescription,
     image: article.cover ? [getStrapiImageUrl(article.cover.url)] : undefined,
-    datePublished: article.publishDate,
+    datePublished: article.publishDate ?? undefined,
     dateModified: article.updatedAt,
     author: organizationJsonLd,
     publisher: organizationJsonLd,

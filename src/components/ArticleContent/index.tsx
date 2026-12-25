@@ -53,11 +53,17 @@ export function ArticleContent({
           alt=''
         />
       )}
-      <div className='text-sm text-gray-600'>{formatDateTime(publishDate)}</div>
+      {publishDate && (
+        <div className='text-sm text-gray-600'>
+          {formatDateTime(publishDate)}
+        </div>
+      )}
       <h1 className='text-navy font-medium'>{title}</h1>
 
       {description.map(block => {
         if (block.__component === 'shared.gallery') {
+          if (!block.files?.length) return null
+
           return (
             <div
               key={block.id}
@@ -81,6 +87,8 @@ export function ArticleContent({
         }
 
         if (block.__component === 'shared.media') {
+          if (!block.file) return null
+
           return (
             <MediaBlockImage
               key={block.id}

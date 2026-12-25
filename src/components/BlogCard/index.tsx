@@ -52,7 +52,8 @@ export function BlogCard({
         </p>
 
         <div className='mt-[8px] caption text-black-3'>
-          {formatDateTime(publishDate)}
+          {/* Keep the line so cards stay the same height */}
+          {publishDate ? formatDateTime(publishDate) : '\u00A0'}
         </div>
 
         <div className='mt-[16px] button-small text-navy w-fit flex gap-[10px] items-center'>

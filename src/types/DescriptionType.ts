@@ -1,17 +1,18 @@
 import { DisplayStyleEnum } from '@/enums/DisplayStyleEnum'
 import { StrapiMediaFile } from './StrapiMediaFile'
 
+// The CMS lets editors publish a block before filling it in, hence the nulls
 export type DescriptionGalleryBlock = {
   id: number
   __component: 'shared.gallery'
-  files: StrapiMediaFile[]
+  files: StrapiMediaFile[] | null
 }
 
 export type DescriptionMediaBlock = {
   id: number
   __component: 'shared.media'
   displayStyle: DisplayStyleEnum
-  file: StrapiMediaFile
+  file: StrapiMediaFile | null
 }
 
 // Strapi Blocks JSON node (paragraph, heading, list, list-item, quote, code,
@@ -34,7 +35,7 @@ export type RichTextNode = {
 export type DescriptionRichTextBlock = {
   id: number
   __component: 'shared.rich-text'
-  body: RichTextNode[]
+  body: RichTextNode[] | null
 }
 
 export type DescriptionBlock =
