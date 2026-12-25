@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { unstable_noStore as noStore } from 'next/cache'
 
 import { SITE_URL } from '@/config/siteUrl'
 import { ArticleEnum } from '@/enums/ArticleEnum'
@@ -8,10 +9,6 @@ import { getServiceList } from '@/libs/serviceList'
 import { getArticles } from '@/libs/strapi/article'
 import { toStrapiLocale } from '@/libs/strapi/fetchStrapi'
 import { ArticleCardDataType } from '@/types/ArticleCardDataType'
-
-// Publishing in the CMS refreshes this through the fetch tags; the hourly
-// refresh is for a sitemap that was built while the CMS was unreachable.
-export const revalidate = 3600
 
 const PAGES = [
   '',
@@ -141,6 +138,10 @@ async function getArticleEntries(
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // The build does not know the real DOMAIN_NAME, so read it on each request.
+  // The CMS answers still come from the fetch cache.
+  noStore()
+
   const cmsEntries = await Promise.all(
     [
       getServiceEntries(),
