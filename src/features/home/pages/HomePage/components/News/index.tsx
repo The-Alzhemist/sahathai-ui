@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 
+import { ArticleEmptyState } from '@/components/ArticleEmptyState'
 import { BlogCard } from '@/components/BlogCard'
 import { ArticleEnum } from '@/enums/ArticleEnum'
 import { getArticles } from '@/libs/strapi/article'
@@ -45,7 +46,10 @@ export default async function HomePageNews({
                   />
                 ))
               ) : (
-                <p className='text-gray-500'>No results found.</p>
+                <ArticleEmptyState
+                  section='pressRelease'
+                  action={{ href: '/news', label: t('allPressRelease') }}
+                />
               )}
             </div>
           </section>

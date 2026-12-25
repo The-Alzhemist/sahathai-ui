@@ -16,6 +16,18 @@
       "CompanyNews": "ข่าวสารจากบริษัท",
       "SocialResponsibility": "การบริหารความยั่งยืน",
       "Back": "กลับไปหน้าแรก"
+    },
+    "EmptyState": {
+      "title": {
+        "blog": "ยังไม่มีบทความ",
+        "news": "ยังไม่มีข่าวสาร",
+        "pressRelease": "ยังไม่มีข่าวประชาสัมพันธ์",
+        "socialResponsibility": "ยังไม่มีกิจกรรมเพื่อสังคม"
+      },
+      "description": "เมื่อมีเนื้อหาใหม่ เราจะเผยแพร่ไว้ที่นี่",
+      "pageTitle": "ไม่พบรายการในหน้านี้",
+      "pageDescription": "รายการนี้มีทั้งหมด {totalPages} หน้า",
+      "backToFirstPage": "ไปหน้าแรกของรายการ"
     }
   }
 }

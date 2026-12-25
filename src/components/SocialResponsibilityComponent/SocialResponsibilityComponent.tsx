@@ -1,4 +1,5 @@
 import React from 'react'
+import { ArticleEmptyState } from '@/components/ArticleEmptyState'
 import { BlogCard } from '@/components/BlogCard'
 import { Menu } from '@/components/Menu'
 import { useTranslations } from 'next-intl'
@@ -85,7 +86,10 @@ export default function SocialResponsibilityComponent({
                   ))}
                 </div>
               ) : (
-                <p className='text-gray-500'>No results found.</p>
+                <ArticleEmptyState
+                  section='socialResponsibility'
+                  totalPages={totalPages}
+                />
               )}
             </div>
 

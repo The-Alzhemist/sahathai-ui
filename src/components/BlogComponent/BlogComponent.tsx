@@ -1,3 +1,4 @@
+import { ArticleEmptyState } from '@/components/ArticleEmptyState'
 import { BlogCard } from '@/components/BlogCard'
 import { Menu } from '@/components/Menu'
 import { useTranslations } from 'next-intl'
@@ -47,7 +48,7 @@ export default function BlogComponent({
                   ))}
                 </div>
               ) : (
-                <p className='text-gray-500'>No results found.</p>
+                <ArticleEmptyState section='blog' totalPages={totalPages} />
               )}
             </div>
 
