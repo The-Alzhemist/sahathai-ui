@@ -3,6 +3,8 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { PressReleasePageProps } from './interface'
+import { JsonLd } from '@/components/JsonLd'
+import { getArticleJsonLd } from '@/libs/structuredData'
 import { ArticleContent } from '@/components/ArticleContent'
 
 export async function PressReleasePage({
@@ -18,6 +20,7 @@ export async function PressReleasePage({
 
   return (
     <section className='relative flex-col'>
+      <JsonLd data={getArticleJsonLd(data)} />
       <section className='max-w-[990px] px-5 mx-auto mt-[80px]'>
         <div className='flex justify-between mb-8'>
           <div className='text-xl md:text-3xl text-navy'>{title}</div>

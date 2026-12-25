@@ -39,13 +39,18 @@ export default async function InvestorInformation({
     getInvestorVideoItems(locale),
   ])
 
+  const t = await getTranslations('Menu')
+
   return (
-    <InvestorInformationPage
-      stockData={stockData}
-      annualReportData={annualReportResponse.data}
-      contactFormInfo={contactFormInfo}
-      videos={videos}
-    />
+    <>
+      <h1 className='sr-only'>{t('investorRelations.investorInformation')}</h1>
+      <InvestorInformationPage
+        stockData={stockData}
+        annualReportData={annualReportResponse.data}
+        contactFormInfo={contactFormInfo}
+        videos={videos}
+      />
+    </>
   )
 }
 

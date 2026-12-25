@@ -23,16 +23,19 @@ const ContactUs = ({
 
   const { tick } = useNavigationTick()
 
+  // With the menu bar this is the contact page, otherwise a section of another
+  const Title = isShowMenuBar ? 'h1' : 'h2'
+
   return (
     <Animation className={className} key={tick}>
       {isShowMenuBar && <Menu />}
       <section className='container-mini pt-[96px] space-y-[52px]'>
-        <h2
+        <Title
           className='w-full text-center text-[32px] leading-[48.38px] font-[500] text-navy'
           id='contact-us'
         >
           {t('title')}
-        </h2>
+        </Title>
         <ContactUsForm contactFormInfo={contactFormInfo} />
         <section className='flex overflow-hidden rounded-[10px] bg-[#F7F9FC] mobile:flex-col'>
           <div className='flex items-center justify-center px-10  shrink-0  mobile:w-full mobile:p-5'>

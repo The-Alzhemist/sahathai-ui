@@ -11,9 +11,12 @@ import { OneReportTable } from '../OneReportTable'
 export function FinancialReports({
   data,
   showBackground = false,
+  titleAs: Title = 'h2',
 }: {
   data: AnnualReport[]
   showBackground?: boolean
+  // Use h1 when this is the main content of the page
+  titleAs?: 'h1' | 'h2'
 }) {
   const t = useTranslations('InvestorInformationPage.FinancialReports')
 
@@ -25,12 +28,12 @@ export function FinancialReports({
           after:opacity-100 after:-z-10`]: showBackground,
       })}
     >
-      <h2
+      <Title
         id={InvestorInformationEnum.FinancialReports}
         className='headline-2 text-blue-400 text-center'
       >
         {t('title')}
-      </h2>
+      </Title>
       <h3 className='text-center text-navy text-xl !mt-1 font-light'>
         ({t('yearlyReport')})
       </h3>

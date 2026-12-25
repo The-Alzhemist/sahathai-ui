@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 
 import React from 'react'
 import { ArticleEnum } from '@/enums/ArticleEnum'
+import { getListCanonical } from '@/libs/listCanonical'
 import { getArticles } from '@/libs/strapi/article'
 import PressReleaseListComponent from '@/components/PressReleaseListComponent/PressReleaseListComponent'
 
@@ -40,16 +41,19 @@ export default async function pressRelease({
 
 export async function generateMetadata({
   params: { locale },
+  searchParams,
 }: {
-  params: {
-    locale: string
-  }
+  params: { locale: string }
+  searchParams: { page?: string }
 }) {
   const t = await getTranslations('MetaData')
 
   return {
     title: t('PressRelease.Title'),
     description: t('PressRelease.Description'),
+    alternates: {
+      canonical: getListCanonical(locale, '/press-releases', searchParams.page),
+    },
     openGraph: {
       title: t('PressRelease.Title'),
       description: t('PressRelease.Description'),

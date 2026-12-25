@@ -21,12 +21,12 @@ export function CompanySecretaryContactPage({
     <Animation key={tick}>
       <Menu />
       <section className='container-mini pt-[96px] pb-[124px] space-y-[52px]'>
-        <h2
+        <h1
           className='w-full text-center text-[32px] leading-[48.38px] font-[500] text-navy'
           id='company-secretary-contact'
         >
           {t('title')}
-        </h2>
+        </h1>
         <ContactUsForm
           variant='companySecretary'
           contactFormInfo={contactFormInfo}

@@ -4,6 +4,7 @@ import { FaExclamation } from 'react-icons/fa'
 
 import { ShippingIcon } from '@/components/icons/ShippingIcon'
 import { LocaleEnum } from '@/enums/LocaleEnum'
+import { toLanguageTag } from '@/libs/intl/languageTag'
 import cn from '../../messages/common/cn.json'
 import en from '../../messages/common/en.json'
 import th from '../../messages/common/th.json'
@@ -37,7 +38,7 @@ export default function GlobalError() {
   const { error, back } = MESSAGES[locale].common
 
   return (
-    <html lang={locale}>
+    <html lang={toLanguageTag(locale)}>
       <head>
         <title>{error.title}</title>
         <meta name='viewport' content='width=device-width, initial-scale=1' />

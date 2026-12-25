@@ -24,7 +24,7 @@ export function AnnualReportPage({ data }: { data: AnnualReport[] }) {
           />
 
           <section className='max-w-[1100px] w-full mx-auto py-[60px] px-3'>
-            <FinancialReports data={data} />
+            <FinancialReports data={data} titleAs='h1' />
           </section>
         </Animation>
       </AnimatePresence>

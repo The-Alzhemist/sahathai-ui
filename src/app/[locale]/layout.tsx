@@ -21,6 +21,8 @@ import CookieConsentFloatingBar from '@/components/CookieConsentFloatingBar/Cook
 import { ScrollVisibleProvider } from '@/context/ScrollVisibleContext'
 import { NavigationTickProvider } from '@/context/NavigationTickContext'
 import { ServiceMenuProvider } from '@/context/ServiceMenuContext'
+import { SITE_URL } from '@/config/siteUrl'
+import { toLanguageTag } from '@/libs/intl/languageTag'
 import { getServiceList } from '@/libs/serviceList'
 
 import { BannerPopup } from '@/components/BannerPopup/BannerPopup'
@@ -39,6 +41,9 @@ export async function generateMetadata({
   return {
     title: t('Home.Title'),
     description: t('Home.Description'),
+    metadataBase: new URL(SITE_URL),
+    // Relative to the page being shown, without its query string
+    alternates: { canonical: './' },
   }
 }
 
@@ -57,7 +62,7 @@ export default async function LocaleLayout({
   const serviceMenu = services.map(({ slug, name }) => ({ slug, name }))
 
   return (
-    <html lang={locale}>
+    <html lang={toLanguageTag(locale)}>
       <head>
         <link rel='icon' href='/favicon.ico' sizes='any' />
         <meta

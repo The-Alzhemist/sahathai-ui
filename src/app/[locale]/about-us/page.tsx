@@ -31,16 +31,21 @@ export default async function AboutUs({
     getVisionMission(locale),
   ])
 
+  const t = await getTranslations('Menu')
+
   return (
-    <AboutUsPage
-      boardData={boardResponse.data}
-      executiveData={executiveResponse.data}
-      committeeData={committeeResponse.data}
-      companyHistoryData={companyHistoryResponse.data}
-      shareholdingStructureData={shareholdingStructureResponse.data}
-      governanceStructureData={governanceStructureResponse.data}
-      visionMissionData={visionMissionResponse.data}
-    />
+    <>
+      <h1 className='sr-only'>{t('aboutUs.title')}</h1>
+      <AboutUsPage
+        boardData={boardResponse.data}
+        executiveData={executiveResponse.data}
+        committeeData={committeeResponse.data}
+        companyHistoryData={companyHistoryResponse.data}
+        shareholdingStructureData={shareholdingStructureResponse.data}
+        governanceStructureData={governanceStructureResponse.data}
+        visionMissionData={visionMissionResponse.data}
+      />
+    </>
   )
 }
 

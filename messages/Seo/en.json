@@ -47,7 +47,7 @@
     },
     "InvestorInformation": {
       "Title": "Sahathai | Investor Information",
-      "Description": "Information and resources for investors."
+      "Description": "Investor information for Sahathai Terminal: stock data, annual reports and how to contact investor relations."
     },
     "shareHolderMeeting": {
       "Title": "Sahathai | Shareholders Meeting",
@@ -59,7 +59,7 @@
     },
     "codeOfConduct": {
       "Title": "Sahathai | Anti-Corruption Policy",
-      "Description": "Anti-Corruption Policy"
+      "Description": "The anti-corruption policy of Sahathai Terminal, with related documents and a channel for reporting concerns."
     },
     "PerformanceReport": {
       "Title": "Sahathai | Performance Reports",
@@ -92,6 +92,14 @@
     "AnnualReport": {
       "Title": "Sahathai | Annual Report",
       "Description": "The company's annual report (One Report) and information for shareholders and investors."
+    },
+    "ShareHolder": {
+      "Title": "Sahathai | Shareholder Information",
+      "Description": "Major shareholders and an overview of the shareholding of Sahathai Terminal."
+    },
+    "Dividend": {
+      "Title": "Sahathai | Dividend",
+      "Description": "Dividend policy and payment information of Sahathai Terminal."
     },
     "NotFound": {
       "Title": "Sahathai | Page not found"

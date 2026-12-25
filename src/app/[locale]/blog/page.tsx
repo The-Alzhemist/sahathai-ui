@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 import React from 'react'
 
 import { ArticleEnum } from '@/enums/ArticleEnum'
+import { getListCanonical } from '@/libs/listCanonical'
 import { getArticles } from '@/libs/strapi/article'
 import BlogComponent from '@/components/BlogComponent/BlogComponent'
 
@@ -38,15 +39,32 @@ export default async function Blog({
   )
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({
+  params: { locale },
+  searchParams,
+}: {
+  params: { locale: string }
+  searchParams: { page?: string }
+}) {
   const t = await getTranslations('MetaData')
 
   return {
     title: t('Blog.Title'),
     description: t('Blog.Description'),
+    alternates: {
+      canonical: getListCanonical(locale, '/blog', searchParams.page),
+    },
     openGraph: {
       title: t('Blog.Title'),
       description: t('Blog.Description'),
+      images: [
+        {
+          url: `${process.env.DOMAIN_NAME}/seo/news/news-meta-img-${locale}.png`,
+          width: 800,
+          height: 600,
+          alt: 'sahathai-news-meta-image',
+        },
+      ],
     },
   }
 }

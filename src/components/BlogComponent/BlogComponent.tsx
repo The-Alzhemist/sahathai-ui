@@ -27,9 +27,9 @@ export default function BlogComponent({
 
         <section className='bg-white'>
           <div className='max-w-[1100px] mx-auto p-6 flex flex-col min-h-[calc(100vh-240px)]'>
-            <h2 className='headline-2 text-blue-400 text-center mb-7'>
+            <h1 className='headline-2 text-blue-400 text-center mb-7'>
               {t('PageContent.BlogTitle')}
-            </h2>
+            </h1>
 
             <div className='flex-1 flex justify-center items-center'>
               {data.length ? (

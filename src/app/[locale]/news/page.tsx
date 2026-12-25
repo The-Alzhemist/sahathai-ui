@@ -3,6 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import React from 'react'
 import CompanyNewsListComponent from '@/components/CompanyNewsListComponent/CompanyNewsListComponent'
 import { ArticleEnum } from '@/enums/ArticleEnum'
+import { getListCanonical } from '@/libs/listCanonical'
 import { getArticles } from '@/libs/strapi/article'
 
 export default async function news({
@@ -37,16 +38,19 @@ export default async function news({
 
 export async function generateMetadata({
   params: { locale },
+  searchParams,
 }: {
-  params: {
-    locale: string
-  }
+  params: { locale: string }
+  searchParams: { page?: string }
 }) {
   const t = await getTranslations('MetaData')
 
   return {
     title: t('CompanyNews.Title'),
     description: t('CompanyNews.Description'),
+    alternates: {
+      canonical: getListCanonical(locale, '/news', searchParams.page),
+    },
     openGraph: {
       title: t('CompanyNews.Title'),
       description: t('CompanyNews.Description'),
