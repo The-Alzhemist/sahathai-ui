@@ -32,7 +32,7 @@ export async function PressReleasePage({
         <ArticleContent
           title={data.title}
           publishDate={data.publishDate}
-          imageUrl={data.cover.url}
+          imageUrl={data.cover?.url}
           description={data.description}
         />
       </section>

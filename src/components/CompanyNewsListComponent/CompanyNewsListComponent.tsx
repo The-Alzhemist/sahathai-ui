@@ -42,7 +42,7 @@ export default function CompanyNewsListComponent({
                       createdAt={s.publishDate ?? ''}
                       slug={s.slug}
                       publishDate={s.publishDate}
-                      imageUrl={s.cover.url}
+                      imageUrl={s.cover?.url}
                       page='news'
                     />
                   ))}

@@ -44,18 +44,26 @@ export function ArticleContent({
 }: ArticleContentProps) {
   return (
     <section className='bg-white flex flex-col p-3 md:p-10 rounded-[5px] space-y-[16px] mb-8'>
-      <Image
-        className='mx-auto'
-        src={getStrapiImageUrl(imageUrl)}
-        width={800}
-        height={450}
-        alt=''
-      />
-      <div className='text-sm text-gray-600'>{formatDateTime(publishDate)}</div>
+      {imageUrl && (
+        <Image
+          className='mx-auto'
+          src={getStrapiImageUrl(imageUrl)}
+          width={800}
+          height={450}
+          alt=''
+        />
+      )}
+      {publishDate && (
+        <div className='text-sm text-gray-600'>
+          {formatDateTime(publishDate)}
+        </div>
+      )}
       <h1 className='text-navy font-medium'>{title}</h1>
 
       {description.map(block => {
         if (block.__component === 'shared.gallery') {
+          if (!block.files?.length) return null
+
           return (
             <div
               key={block.id}
@@ -79,6 +87,8 @@ export function ArticleContent({
         }
 
         if (block.__component === 'shared.media') {
+          if (!block.file) return null
+
           return (
             <MediaBlockImage
               key={block.id}

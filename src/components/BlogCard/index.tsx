@@ -23,13 +23,25 @@ export function BlogCard({
       )}
     >
       <article className='w-full'>
-        <Image
-          src={getStrapiImageUrl(imageUrl)}
-          alt={title}
-          width={500}
-          height={500}
-          className='w-full h-[250px] md:h-[180px] object-cover rounded-[8px]'
-        />
+        {imageUrl ? (
+          <Image
+            src={getStrapiImageUrl(imageUrl)}
+            alt={title}
+            width={500}
+            height={500}
+            className='w-full h-[250px] md:h-[180px] object-cover rounded-[8px]'
+          />
+        ) : (
+          <div className='w-full h-[250px] md:h-[180px] flex items-center justify-center bg-gray-100 rounded-[8px]'>
+            <Image
+              src='/logo.png'
+              alt=''
+              width={160}
+              height={80}
+              className='w-[160px] h-[80px] object-contain'
+            />
+          </div>
+        )}
 
         <h2 className='mt-[16px] headline-4 line-clamp-2 text-black h-[60px]'>
           {title}
@@ -40,7 +52,8 @@ export function BlogCard({
         </p>
 
         <div className='mt-[8px] caption text-black-3'>
-          {formatDateTime(publishDate)}
+          {/* Keep the line so cards stay the same height */}
+          {publishDate ? formatDateTime(publishDate) : '\u00A0'}
         </div>
 
         <div className='mt-[16px] button-small text-navy w-fit flex gap-[10px] items-center'>

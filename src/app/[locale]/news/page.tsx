@@ -14,7 +14,8 @@ export default async function news({
   searchParams: { page?: string; search?: string }
 }) {
   const locale = params.locale
-  const page = Number(searchParams.page ?? 1)
+  const pageParam = Number(searchParams.page)
+  const page = Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1
   const search = searchParams.search?.trim() || undefined
 
   const data = await getArticles({

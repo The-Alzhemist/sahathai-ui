@@ -112,9 +112,11 @@ export function StrapiBlocks({
   body,
   className,
 }: {
-  body: RichTextNode[] | string
+  body: RichTextNode[] | string | null
   className?: string
 }) {
+  if (!body) return null
+
   // Tolerate a plain string while a field is still being migrated in the CMS.
   if (typeof body === 'string') {
     return <p className={`${className ?? ''} whitespace-pre-line`}>{body}</p>

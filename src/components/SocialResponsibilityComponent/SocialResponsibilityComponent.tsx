@@ -80,7 +80,7 @@ export default function SocialResponsibilityComponent({
                       createdAt={s.publishDate ?? ''}
                       slug={s.slug}
                       publishDate={s.publishDate}
-                      imageUrl={s.cover.url}
+                      imageUrl={s.cover?.url}
                       page='social-responsibility'
                     />
                   ))}

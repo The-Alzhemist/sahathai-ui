@@ -3,8 +3,8 @@ export interface NewsCardProps {
   createdAt: string
   slug: string
   page: string
-  publishDate: string
-  imageUrl: string
+  publishDate: string | null
+  imageUrl?: string
   description: string
   direction?: 'horizontal' | 'vertical'
 }
