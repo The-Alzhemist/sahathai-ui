@@ -2,11 +2,10 @@ import { PerformanceReportPage } from '@/features/investorRelations/pages/Perfor
 import { getOperatingResults } from '@/libs/strapi/operatingResult'
 import { getTranslations } from 'next-intl/server'
 
-export default async function PerformanceReport({
-  params,
-}: {
-  params: { locale: string }
+export default async function PerformanceReport(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
   const { locale } = params
 
   const response = await getOperatingResults(locale)
@@ -14,13 +13,15 @@ export default async function PerformanceReport({
   return <PerformanceReportPage performanceReportData={response.data} />
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

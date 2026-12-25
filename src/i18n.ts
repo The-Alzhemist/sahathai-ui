@@ -1,10 +1,12 @@
 import { notFound } from 'next/navigation'
+import { hasLocale } from 'next-intl'
 import { getRequestConfig } from 'next-intl/server'
 
-const locales = ['th', 'en', 'cn']
+import { locales } from '@/libs/intl/config'
 
-export default getRequestConfig(async ({ locale }) => {
-  if (!locales.includes(locale)) notFound()
+export default getRequestConfig(async ({ requestLocale }) => {
+  const locale = await requestLocale
+  if (!hasLocale(locales, locale)) notFound()
 
   // Define the list of pages
   const pages = [
@@ -38,5 +40,5 @@ export default getRequestConfig(async ({ locale }) => {
     Object.assign(messages, pageMessages)
   }
 
-  return { messages, timeZone: 'Asia/Bangkok' }
+  return { locale, messages, timeZone: 'Asia/Bangkok' }
 })

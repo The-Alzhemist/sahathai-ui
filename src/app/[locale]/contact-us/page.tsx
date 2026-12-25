@@ -2,11 +2,13 @@ import ContactUs from '@/components/ContactUs/ContactUs'
 import { getTranslations } from 'next-intl/server'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 
-export default async function Contact({
-  params: { locale },
-}: {
-  params: { locale: string }
+export default async function Contact(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const contactFormInfo = await getContactFormInfo(locale)
 
   return (
@@ -18,13 +20,15 @@ export default async function Contact({
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

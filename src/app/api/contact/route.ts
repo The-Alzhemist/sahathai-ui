@@ -37,9 +37,7 @@ function json(status: number, message: string) {
 
 export async function POST(req: NextRequest) {
   const ip =
-    req.headers.get('x-forwarded-for')?.split(',')[0].trim() ||
-    req.ip ||
-    'unknown'
+    req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown'
 
   if (await isRateLimited(ip)) {
     return json(429, 'Too many requests')

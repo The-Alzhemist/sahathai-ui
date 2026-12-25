@@ -3,23 +3,27 @@ import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 
 import { CompanySecretaryContactPage } from '@/features/companySecretaryContact/CompanySecretaryContactPage'
 
-export default async function CompanySecretaryContact({
-  params: { locale },
-}: {
-  params: { locale: string }
+export default async function CompanySecretaryContact(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const contactFormInfo = await getContactFormInfo(locale)
 
   return <CompanySecretaryContactPage contactFormInfo={contactFormInfo} />
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

@@ -2,11 +2,10 @@ import { SetExchangeAnnouncementPage } from '@/features/investorRelations/pages/
 import { getSetAnnouncements } from '@/libs/strapi/setAnnouncement'
 import { getTranslations } from 'next-intl/server'
 
-export default async function SetExchangeAnnouncement({
-  params,
-}: {
-  params: { locale: string }
+export default async function SetExchangeAnnouncement(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
   const { locale } = params
 
   const response = await getSetAnnouncements(locale)
@@ -14,13 +13,15 @@ export default async function SetExchangeAnnouncement({
   return <SetExchangeAnnouncementPage data={response.data} />
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

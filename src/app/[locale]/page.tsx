@@ -8,7 +8,10 @@ import { organizationJsonLd } from '@/libs/structuredData'
 import { JsonLd } from '@/components/JsonLd'
 import { getHomeSubsidiary } from '@/libs/strapi/homeSubsidiary'
 
-export default async function Home({ params }: { params: { locale: string } }) {
+export default async function Home(props: {
+  params: Promise<{ locale: string }>
+}) {
+  const params = await props.params
   const [contactFormInfo, homeIntro, homeHighlight, homeSubsidiary] =
     await Promise.all([
       getContactFormInfo(params.locale),
@@ -36,11 +39,13 @@ export default async function Home({ params }: { params: { locale: string } }) {
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: string }
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

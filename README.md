@@ -17,11 +17,11 @@ Landing website ของ Sahathai Terminal สร้างด้วย **Next.j
 
 ## Tech Stack
 
-- Next.js `14.2.4`
-- React `18`
+- Next.js `16.5.3`
+- React `19`
 - TypeScript `5`
 - Tailwind CSS `3.4.1`
-- next-intl `3.15.0`
+- next-intl `4.17.5`
 - Strapi (headless CMS, REST API)
 - Formspree
 - Formik / Yup
@@ -52,8 +52,8 @@ public/         website images, videos, PDFs, SEO images
 ## Getting Started
 
 ```bash
-npm install
-npm run dev
+yarn install
+yarn dev
 ```
 
 Local URL:
@@ -66,10 +66,10 @@ http://localhost:3000
 
 | Command | Description |
 | --- | --- |
-| `npm run dev` | Run development server |
-| `npm run build` | Build production |
-| `npm run start` | Run production server |
-| `npm run lint` | Run Next.js ESLint |
+| `yarn dev` | Run development server |
+| `yarn build` | Build production |
+| `yarn start` | Run production server |
+| `yarn lint` | Run ESLint |
 
 ## Environment Variables
 ดู env ได้ที่ slack
@@ -176,14 +176,14 @@ src/components/CookieConsentFloatingBar/CookieConsentFloatingBar
 Build command:
 
 ```bash
-npm install
-npm run build
+yarn install
+yarn build
 ```
 
 Run production server:
 
 ```bash
-npm run start
+yarn start
 ```
 
 ก่อน deploy ควรตรวจสอบว่า environment variables ถูกตั้งค่าครบ และ Strapi webhook ชี้มายัง environment ที่ต้องการแล้ว

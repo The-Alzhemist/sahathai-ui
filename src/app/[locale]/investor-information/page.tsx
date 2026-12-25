@@ -7,13 +7,12 @@ import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getTranslations } from 'next-intl/server'
 import { headers } from 'next/headers'
 
-export default async function InvestorInformation({
-  params,
-}: {
-  params: { locale: string }
+export default async function InvestorInformation(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
   const { locale } = params
-  const host = headers().get('host')
+  const host = (await headers()).get('host')
   let stockData: StockData[] = []
 
   if (host?.includes('localhost')) {
@@ -54,13 +53,15 @@ export default async function InvestorInformation({
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {
