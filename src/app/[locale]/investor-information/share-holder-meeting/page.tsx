@@ -2,11 +2,10 @@ import { ShareHolderMeetingPage } from '@/features/investorRelations/pages/Share
 import { getShareHolderMeetings } from '@/libs/strapi/shareHolderMeeting'
 import { getTranslations } from 'next-intl/server'
 
-export default async function ShareHolderMeeting({
-  params,
-}: {
-  params: { locale: string }
+export default async function ShareHolderMeeting(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
   const { locale } = params
 
   const response = await getShareHolderMeetings(locale)
@@ -14,13 +13,15 @@ export default async function ShareHolderMeeting({
   return <ShareHolderMeetingPage shareHolderMeetingData={response.data} />
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

@@ -1,17 +1,12 @@
 import type { Metadata } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
-import {
-  getMessages,
-  getTranslations,
-  unstable_setRequestLocale,
-} from 'next-intl/server'
+import { getTranslations, setRequestLocale } from 'next-intl/server'
 import { GoogleTagManager } from '@next/third-parties/google'
 
 import 'swiper/css'
 import 'swiper/css/pagination'
 import './globals.css'
 
-import { LocaleEnum } from '@/enums/LocaleEnum'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { ToastContainer } from 'react-toastify'
@@ -31,11 +26,13 @@ import ScrollToTopButton from '@/components/ScrollToTop/ScrollToTop'
 export const revalidate = 604800 //7 days
 
 // Site-wide default for any page that doesn't set its own metadata.
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: { locale: LocaleEnum }
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
 }): Promise<Metadata> {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations({ locale, namespace: 'MetaData' })
 
   return {
@@ -47,18 +44,20 @@ export async function generateMetadata({
   }
 }
 
-export default async function LocaleLayout({
-  children,
-  params: { locale },
-}: Readonly<{
-  children: React.ReactNode
-  params: { locale: LocaleEnum }
-}>) {
-  unstable_setRequestLocale(locale)
-  const [messages, services] = await Promise.all([
-    getMessages(),
-    getServiceList(locale),
-  ])
+export default async function LocaleLayout(
+  props: Readonly<{
+    children: React.ReactNode
+    params: Promise<{ locale: string }>
+  }>
+) {
+  const params = await props.params
+
+  const { locale } = params
+
+  const { children } = props
+
+  setRequestLocale(locale)
+  const services = await getServiceList(locale)
   const serviceMenu = services.map(({ slug, name }) => ({ slug, name }))
 
   return (
@@ -71,7 +70,7 @@ export default async function LocaleLayout({
         />
       </head>
       <body>
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider>
           <ServiceMenuProvider services={serviceMenu}>
             <ScrollVisibleProvider>
               <NavigationTickProvider>

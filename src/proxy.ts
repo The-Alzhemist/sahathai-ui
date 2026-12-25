@@ -1,17 +1,12 @@
 import type { NextRequest } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
 
+import { routing } from '@/libs/intl/config'
 import { toLanguageTag } from '@/libs/intl/languageTag'
 
-const locales = ['th', 'en', 'cn']
+const handleI18n = createMiddleware(routing)
 
-const handleI18n = createMiddleware({
-  locales,
-  defaultLocale: 'th',
-  localeDetection: true,
-})
-
-export default function middleware(request: NextRequest) {
+export default function proxy(request: NextRequest) {
   const response = handleI18n(request)
 
   // next-intl announces the translations with our URL locales, so correct "cn"

@@ -7,23 +7,16 @@ type Props = {
   search?: string
 }
 
-export function Pagination({ page = 1, totalPages, search }: Props) {
-  if (totalPages <= 1) return null
+type ButtonProps = {
+  children: React.ReactNode
+  href?: string
+  disabled?: boolean
+  current?: boolean
+  ariaLabel?: string
+}
 
-  const hrefFor = (p: number) => {
-    const qs = new URLSearchParams()
-    if (p >= 1) qs.set('page', String(p))
-    if (search) qs.set('search', search)
-    return `?${qs.toString()}`
-  }
-
-  const Btn: React.FC<{
-    children: React.ReactNode
-    href?: string
-    disabled?: boolean
-    current?: boolean
-    ariaLabel?: string
-  }> = ({ children, href, disabled, current, ariaLabel }) => (
+function Btn({ children, href, disabled, current, ariaLabel }: ButtonProps) {
+  return (
     <Link
       href={href ?? '#'}
       aria-disabled={disabled || undefined}
@@ -38,6 +31,17 @@ export function Pagination({ page = 1, totalPages, search }: Props) {
       {children}
     </Link>
   )
+}
+
+export function Pagination({ page = 1, totalPages, search }: Props) {
+  if (totalPages <= 1) return null
+
+  const hrefFor = (p: number) => {
+    const qs = new URLSearchParams()
+    if (p >= 1) qs.set('page', String(p))
+    if (search) qs.set('search', search)
+    return `?${qs.toString()}`
+  }
 
   const items = buildPagination({
     page,

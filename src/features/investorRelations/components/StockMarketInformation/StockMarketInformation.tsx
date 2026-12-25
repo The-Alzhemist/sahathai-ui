@@ -7,10 +7,10 @@ import { StockMarketInformationProps } from '@/features/investorRelations/compon
 import { useTranslations } from 'next-intl'
 import { PORT_HTML } from '@/features/home/pages/HomePage/components/port'
 
-const StockMarketInformation = async ({
+const StockMarketInformation = ({
   stockData,
 }: StockMarketInformationProps) => {
-  const t = await useTranslations(
+  const t = useTranslations(
     'InvestorInformationPage.StockMarketInformation'
   )
 

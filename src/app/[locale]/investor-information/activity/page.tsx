@@ -2,11 +2,10 @@ import { ActivityPage } from '@/features/investorRelations/pages/ActivityPage/Ac
 import { getInvestorActivities } from '@/libs/strapi/investorActivity'
 import { getTranslations } from 'next-intl/server'
 
-export default async function Activity({
-  params,
-}: {
-  params: { locale: string }
+export default async function Activity(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
   const { locale } = params
 
   const response = await getInvestorActivities(locale)
@@ -14,13 +13,15 @@ export default async function Activity({
   return <ActivityPage data={response.data} />
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

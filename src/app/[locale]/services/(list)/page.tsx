@@ -4,11 +4,13 @@ import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getServicesHeading } from '@/libs/strapi/servicesHeading'
 import { getServiceList } from '@/libs/serviceList'
 
-export default async function Services({
-  params: { locale },
-}: {
-  params: { locale: string }
+export default async function Services(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const [contactFormInfo, servicesHeading, services] = await Promise.all([
     getContactFormInfo(locale),
     getServicesHeading(locale),
@@ -24,13 +26,15 @@ export default async function Services({
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

@@ -6,10 +6,13 @@ import { ComprehensiveCommercialPortDetail } from '@/features/services/component
 import { getServiceList } from '@/libs/serviceList'
 
 interface ServiceDetailProps {
-  params: { locale: string; slug: string }
+  params: Promise<{ locale: string; slug: string }>
 }
 
-async function getService({ locale, slug }: ServiceDetailProps['params']) {
+async function getService({
+  locale,
+  slug,
+}: Awaited<ServiceDetailProps['params']>) {
   const services = await getServiceList(locale)
 
   return services.find(service => service.slug === slug) ?? notFound()
@@ -18,15 +21,17 @@ async function getService({ locale, slug }: ServiceDetailProps['params']) {
 // No loading.tsx for this route, and the one of /services sits in its (list)
 // group: with a loading UI above, the response starts before notFound() runs and
 // a removed service would answer 200 instead of 404.
-export default async function ServiceDetail({ params }: ServiceDetailProps) {
+export default async function ServiceDetail(props: ServiceDetailProps) {
+  const params = await props.params
   return (
     <ComprehensiveCommercialPortDetail service={await getService(params)} />
   )
 }
 
-export async function generateMetadata({
-  params,
-}: ServiceDetailProps): Promise<Metadata> {
+export async function generateMetadata(
+  props: ServiceDetailProps
+): Promise<Metadata> {
+  const params = await props.params
   const { name } = await getService(params)
   const t = await getTranslations('MetaData')
   const title = t('Service.DetailTitle', { name })

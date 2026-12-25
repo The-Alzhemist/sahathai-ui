@@ -5,11 +5,10 @@ import { getArticleMetadata } from '@/libs/articleMetadata'
 import { PressReleasePage } from '@/features/news/pages/PressReleasePage'
 import { LocaleEnum } from '@/enums/LocaleEnum'
 
-export default async function Page({
-  params,
-}: {
-  params: { locale: LocaleEnum; slug: string }
+export default async function Page(props: {
+  params: Promise<{ locale: LocaleEnum; slug: string }>
 }) {
+  const params = await props.params
   const { slug, locale } = params
 
   const data = await getArticleBySlug(slug, locale)
@@ -25,10 +24,12 @@ export default async function Page({
   )
 }
 
-export function generateMetadata({
-  params: { locale, slug },
-}: {
-  params: { locale: LocaleEnum; slug: string }
+export async function generateMetadata(props: {
+  params: Promise<{ locale: LocaleEnum; slug: string }>
 }) {
+  const params = await props.params
+
+  const { locale, slug } = params
+
   return getArticleMetadata({ slug, locale, section: 'PressRelease' })
 }

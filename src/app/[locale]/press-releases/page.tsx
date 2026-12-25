@@ -6,13 +6,12 @@ import { getListCanonical } from '@/libs/listCanonical'
 import { getArticles } from '@/libs/strapi/article'
 import PressReleaseListComponent from '@/components/PressReleaseListComponent/PressReleaseListComponent'
 
-export default async function pressRelease({
-  params,
-  searchParams,
-}: {
-  params: { locale: string }
-  searchParams: { page?: string; search?: string }
+export default async function pressRelease(props: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ page?: string; search?: string }>
 }) {
+  const searchParams = await props.searchParams
+  const params = await props.params
   const locale = params.locale
 
   const pageParam = Number(searchParams.page)
@@ -39,13 +38,15 @@ export default async function pressRelease({
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-  searchParams,
-}: {
-  params: { locale: string }
-  searchParams: { page?: string }
+export async function generateMetadata(props: {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<{ page?: string }>
 }) {
+  const searchParams = await props.searchParams
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

@@ -5,11 +5,13 @@ import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getInnovationSection } from '@/libs/innovationSection'
 import { getGuidelineSection } from '@/libs/guidelineSection'
 
-export default async function InfrastructureContainers({
-  params: { locale },
-}: {
-  params: { locale: string }
+export default async function InfrastructureContainers(props: {
+  params: Promise<{ locale: string }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const [machineryResponse, contactFormInfo, innovation, guidelines] =
     await Promise.all([
       getMachineries(locale),
@@ -28,13 +30,15 @@ export default async function InfrastructureContainers({
   )
 }
 
-export async function generateMetadata({
-  params: { locale },
-}: {
-  params: {
+export async function generateMetadata(props: {
+  params: Promise<{
     locale: string
-  }
+  }>
 }) {
+  const params = await props.params
+
+  const { locale } = params
+
   const t = await getTranslations('MetaData')
 
   return {

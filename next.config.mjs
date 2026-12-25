@@ -1,16 +1,16 @@
 import createNextIntlPlugin from 'next-intl/plugin'
 
-const withNextIntl = createNextIntlPlugin()
+const withNextIntl = createNextIntlPlugin('./src/i18n.ts')
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  webpack(config) {
-    config.module.rules.push({
-      test: /\.svg$/i,
-      use: ['@svgr/webpack'],
-    })
-
-    return config
+  // Stop `next dev` from writing an AGENTS.md into the project
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  turbopack: {
+    rules: {
+      '*.svg': { loaders: ['@svgr/webpack'], as: '*.js' },
+    },
   },
   // Keep the test site out of search results. This depends on the host, so the
   // real domain is indexed without any change here. robots.txt must keep
@@ -25,6 +25,11 @@ const nextConfig = {
     ]
   },
   images: {
+    // Next.js 16 only serves the quality values listed here
+    qualities: [75, 90],
+    // Next.js 16 refuses images from local addresses, which is where Strapi
+    // runs in development. Never allow it on a deployed site (SSRF).
+    dangerouslyAllowLocalIP: process.env.NODE_ENV === 'development',
     remotePatterns: [
       {
         protocol: 'https',
@@ -52,9 +57,6 @@ const nextConfig = {
       },
       { protocol: 'https', hostname: 'storage.googleapis.com' },
     ],
-  },
-  experimental: {
-    missingSuspenseWithCSRBailout: false,
   },
 }
 

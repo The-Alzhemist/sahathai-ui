@@ -23,6 +23,12 @@ import { ARTICLE_REVALIDATE_TAG } from '@/libs/strapi/article'
 const DRAFT_PUBLISH_EVENTS = ['entry.publish', 'entry.unpublish', 'entry.delete']
 const NO_DRAFT_PUBLISH_EVENTS = ['entry.create', 'entry.update', 'entry.delete']
 
+// Removed or edited content must be gone on the next request. The 'max' profile
+// would serve the old copy once more while it refreshes in the background.
+function expireTag(tag: string) {
+  revalidateTag(tag, { expire: 0 })
+}
+
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-webhook-secret')
 
@@ -60,7 +66,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.Person} ------`)
-    revalidateTag(StrapiRevalidateTag.Person)
+    expireTag(StrapiRevalidateTag.Person)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -73,7 +79,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.Committee} ------`
     )
-    revalidateTag(StrapiRevalidateTag.Committee)
+    expireTag(StrapiRevalidateTag.Committee)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -86,7 +92,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.PopupBanner} ------`
     )
-    revalidateTag(StrapiRevalidateTag.PopupBanner)
+    expireTag(StrapiRevalidateTag.PopupBanner)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -97,7 +103,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.EService} ------`)
-    revalidateTag(StrapiRevalidateTag.EService)
+    expireTag(StrapiRevalidateTag.EService)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -110,7 +116,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.ShareHolderMeeting} ------`
     )
-    revalidateTag(StrapiRevalidateTag.ShareHolderMeeting)
+    expireTag(StrapiRevalidateTag.ShareHolderMeeting)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -123,7 +129,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.Sustainability} ------`
     )
-    revalidateTag(StrapiRevalidateTag.Sustainability)
+    expireTag(StrapiRevalidateTag.Sustainability)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -136,7 +142,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.GovernanceStructure} ------`
     )
-    revalidateTag(StrapiRevalidateTag.GovernanceStructure)
+    expireTag(StrapiRevalidateTag.GovernanceStructure)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -149,7 +155,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.ShareholdingStructure} ------`
     )
-    revalidateTag(StrapiRevalidateTag.ShareholdingStructure)
+    expireTag(StrapiRevalidateTag.ShareholdingStructure)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -162,7 +168,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.CompanyHistory} ------`
     )
-    revalidateTag(StrapiRevalidateTag.CompanyHistory)
+    expireTag(StrapiRevalidateTag.CompanyHistory)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -175,7 +181,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.QualityAchievement} ------`
     )
-    revalidateTag(StrapiRevalidateTag.QualityAchievement)
+    expireTag(StrapiRevalidateTag.QualityAchievement)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -186,7 +192,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.Service} ------`)
-    revalidateTag(StrapiRevalidateTag.Service)
+    expireTag(StrapiRevalidateTag.Service)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -199,7 +205,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.VisionMission} ------`
     )
-    revalidateTag(StrapiRevalidateTag.VisionMission)
+    expireTag(StrapiRevalidateTag.VisionMission)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -212,7 +218,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.ContactFormInfo} ------`
     )
-    revalidateTag(StrapiRevalidateTag.ContactFormInfo)
+    expireTag(StrapiRevalidateTag.ContactFormInfo)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -223,7 +229,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.HomeIntro} ------`)
-    revalidateTag(StrapiRevalidateTag.HomeIntro)
+    expireTag(StrapiRevalidateTag.HomeIntro)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -236,7 +242,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.HomeHighlight} ------`
     )
-    revalidateTag(StrapiRevalidateTag.HomeHighlight)
+    expireTag(StrapiRevalidateTag.HomeHighlight)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -249,7 +255,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.HomeSubsidiary} ------`
     )
-    revalidateTag(StrapiRevalidateTag.HomeSubsidiary)
+    expireTag(StrapiRevalidateTag.HomeSubsidiary)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -262,7 +268,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.ServicesHeading} ------`
     )
-    revalidateTag(StrapiRevalidateTag.ServicesHeading)
+    expireTag(StrapiRevalidateTag.ServicesHeading)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -275,7 +281,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.ServiceItem} ------`
     )
-    revalidateTag(StrapiRevalidateTag.ServiceItem)
+    expireTag(StrapiRevalidateTag.ServiceItem)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -288,7 +294,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.LogisticInnovation} ------`
     )
-    revalidateTag(StrapiRevalidateTag.LogisticInnovation)
+    expireTag(StrapiRevalidateTag.LogisticInnovation)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -301,7 +307,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.GuidelineHeading} ------`
     )
-    revalidateTag(StrapiRevalidateTag.GuidelineHeading)
+    expireTag(StrapiRevalidateTag.GuidelineHeading)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -314,7 +320,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.OperationGuideline} ------`
     )
-    revalidateTag(StrapiRevalidateTag.OperationGuideline)
+    expireTag(StrapiRevalidateTag.OperationGuideline)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -327,7 +333,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.InvestorVideo} ------`
     )
-    revalidateTag(StrapiRevalidateTag.InvestorVideo)
+    expireTag(StrapiRevalidateTag.InvestorVideo)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -338,7 +344,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.Machinery} ------`)
-    revalidateTag(StrapiRevalidateTag.Machinery)
+    expireTag(StrapiRevalidateTag.Machinery)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -351,7 +357,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.InvestorActivity} ------`
     )
-    revalidateTag(StrapiRevalidateTag.InvestorActivity)
+    expireTag(StrapiRevalidateTag.InvestorActivity)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -364,7 +370,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.SetAnnouncement} ------`
     )
-    revalidateTag(StrapiRevalidateTag.SetAnnouncement)
+    expireTag(StrapiRevalidateTag.SetAnnouncement)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -375,7 +381,7 @@ export async function POST(req: NextRequest) {
     }
 
     console.log(`------ Revalidate tag: ${StrapiRevalidateTag.Policy} ------`)
-    revalidateTag(StrapiRevalidateTag.Policy)
+    expireTag(StrapiRevalidateTag.Policy)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -388,7 +394,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.CorporateGovernance} ------`
     )
-    revalidateTag(StrapiRevalidateTag.CorporateGovernance)
+    expireTag(StrapiRevalidateTag.CorporateGovernance)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -401,7 +407,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.PublishedDocument} ------`
     )
-    revalidateTag(StrapiRevalidateTag.PublishedDocument)
+    expireTag(StrapiRevalidateTag.PublishedDocument)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -414,7 +420,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.OperatingResult} ------`
     )
-    revalidateTag(StrapiRevalidateTag.OperatingResult)
+    expireTag(StrapiRevalidateTag.OperatingResult)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -427,7 +433,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.AnnualReport} ------`
     )
-    revalidateTag(StrapiRevalidateTag.AnnualReport)
+    expireTag(StrapiRevalidateTag.AnnualReport)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -440,7 +446,7 @@ export async function POST(req: NextRequest) {
     console.log(
       `------ Revalidate tag: ${StrapiRevalidateTag.FinancialInfo} ------`
     )
-    revalidateTag(StrapiRevalidateTag.FinancialInfo)
+    expireTag(StrapiRevalidateTag.FinancialInfo)
 
     return NextResponse.json({ ok: true, uid, event, dateResponse: new Date() })
   }
@@ -475,8 +481,8 @@ export async function POST(req: NextRequest) {
     // another category, the old category's list is stale too, so refresh all.
     const tags = Object.values(ARTICLE_REVALIDATE_TAG)
     console.log(`------ Revalidate tags: ${tags.join(', ')} ------`)
-    tags.forEach(articleTag => revalidateTag(articleTag))
-    revalidateTag(`article:${slug}`)
+    tags.forEach(articleTag => expireTag(articleTag))
+    expireTag(`article:${slug}`)
 
     return NextResponse.json({
       ok: true,
