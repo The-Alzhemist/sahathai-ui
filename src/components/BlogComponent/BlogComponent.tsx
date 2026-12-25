@@ -42,7 +42,7 @@ export default function BlogComponent({
                       createdAt={s.publishDate ?? ''}
                       slug={s.slug}
                       publishDate={s.publishDate}
-                      imageUrl={s.cover.url}
+                      imageUrl={s.cover?.url}
                       page='blog'
                     />
                   ))}

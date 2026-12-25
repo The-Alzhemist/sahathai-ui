@@ -4,7 +4,7 @@ export interface NewsCardProps {
   slug: string
   page: string
   publishDate: string
-  imageUrl: string
+  imageUrl?: string
   description: string
   direction?: 'horizontal' | 'vertical'
 }

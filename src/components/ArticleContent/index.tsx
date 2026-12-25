@@ -44,13 +44,15 @@ export function ArticleContent({
 }: ArticleContentProps) {
   return (
     <section className='bg-white flex flex-col p-3 md:p-10 rounded-[5px] space-y-[16px] mb-8'>
-      <Image
-        className='mx-auto'
-        src={getStrapiImageUrl(imageUrl)}
-        width={800}
-        height={450}
-        alt=''
-      />
+      {imageUrl && (
+        <Image
+          className='mx-auto'
+          src={getStrapiImageUrl(imageUrl)}
+          width={800}
+          height={450}
+          alt=''
+        />
+      )}
       <div className='text-sm text-gray-600'>{formatDateTime(publishDate)}</div>
       <h1 className='text-navy font-medium'>{title}</h1>
 

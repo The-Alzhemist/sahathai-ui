@@ -10,5 +10,6 @@ export type ArticleCardDataType = {
   publishDate: string
   updatedAt: string
   shortDescription: string
-  cover: MediaType
+  // Optional in the CMS, so an article can be published without one
+  cover: MediaType | null
 }
