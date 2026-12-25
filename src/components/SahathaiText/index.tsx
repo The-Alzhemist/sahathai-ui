@@ -7,7 +7,7 @@ export function SahathaiText({ className, h }: SahathaiTextProps) {
   const common = useTranslations('common')
 
   return (
-    <h1
+    <h2
       className={cn('text-primary', className, {
         'headline-1': h === 'h1',
         'headline-2': h === 'h2',
@@ -16,6 +16,6 @@ export function SahathaiText({ className, h }: SahathaiTextProps) {
     >
       {common('sahathai')}
       &nbsp;<span className='text-secondary-1'>{common('terminal')}</span>
-    </h1>
+    </h2>
   )
 }

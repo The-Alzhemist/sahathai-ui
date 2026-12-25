@@ -8,6 +8,7 @@ export type ArticleCardDataType = {
   locale: string
   type: ArticleEnum
   publishDate: string
+  updatedAt: string
   shortDescription: string
   cover: MediaType
 }

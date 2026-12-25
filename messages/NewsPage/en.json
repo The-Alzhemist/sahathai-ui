@@ -16,6 +16,18 @@
       "CompanyNews": "Company News",
       "SocialResponsibility": "Sustainability Management",
       "Back": "Back to Homepage"
+    },
+    "EmptyState": {
+      "title": {
+        "blog": "No articles yet",
+        "news": "No news yet",
+        "pressRelease": "No press releases yet",
+        "socialResponsibility": "No CSR activities yet"
+      },
+      "description": "New content will be published here.",
+      "pageTitle": "Nothing on this page",
+      "pageDescription": "This list has {totalPages, plural, one {# page} other {# pages}}.",
+      "backToFirstPage": "Go to the first page"
     }
   }
 }

@@ -16,6 +16,18 @@
       "CompanyNews": "公司新闻",
       "SocialResponsibility": "可持续发展管理",
       "Back": "返回首页"
+    },
+    "EmptyState": {
+      "title": {
+        "blog": "暂无文章",
+        "news": "暂无新闻",
+        "pressRelease": "暂无新闻发布",
+        "socialResponsibility": "暂无社会责任活动"
+      },
+      "description": "新内容将在此处发布。",
+      "pageTitle": "此页没有内容",
+      "pageDescription": "该列表共 {totalPages} 页。",
+      "backToFirstPage": "前往列表第一页"
     }
   }
 }

@@ -47,7 +47,7 @@
     },
     "InvestorInformation": {
       "Title": "Sahathai | 投资者信息",
-      "Description": "为投资者提供的信息与资源。"
+      "Description": "沙哈泰码头投资者信息：股票数据、年度报告及投资者关系联系方式。"
     },
     "shareHolderMeeting": {
       "Title": "Sahathai | 股东大会",
@@ -59,7 +59,7 @@
     },
     "codeOfConduct": {
       "Title": "Sahathai | 反腐败政策",
-      "Description": "反腐败与反贿赂政策"
+      "Description": "沙哈泰码头反腐败政策、相关文件及举报渠道。"
     },
     "PerformanceReport": {
       "Title": "Sahathai | 业绩报告",
@@ -92,6 +92,17 @@
     "AnnualReport": {
       "Title": "Sahathai | 年度报告",
       "Description": "公司年度报告（One Report）及股东与投资者相关信息。"
+    },
+    "ShareHolder": {
+      "Title": "Sahathai | 股东信息",
+      "Description": "沙哈泰码头主要股东及持股概况。"
+    },
+    "Dividend": {
+      "Title": "Sahathai | 股息",
+      "Description": "沙哈泰码头的股息政策与派息信息。"
+    },
+    "NotFound": {
+      "Title": "Sahathai | 找不到该页面"
     }
   }
 }

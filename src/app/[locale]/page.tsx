@@ -4,6 +4,8 @@ import { getTranslations } from 'next-intl/server'
 import { getContactFormInfo } from '@/libs/strapi/contactFormInfo'
 import { getHomeIntro } from '@/libs/strapi/homeIntro'
 import { getHomeHighlight } from '@/libs/strapi/homeHighlight'
+import { organizationJsonLd } from '@/libs/structuredData'
+import { JsonLd } from '@/components/JsonLd'
 import { getHomeSubsidiary } from '@/libs/strapi/homeSubsidiary'
 
 export default async function Home({ params }: { params: { locale: string } }) {
@@ -15,14 +17,22 @@ export default async function Home({ params }: { params: { locale: string } }) {
       getHomeSubsidiary(params.locale),
     ])
 
+  const common = await getTranslations('common')
+
   return (
-    <HomePage
-      params={params}
-      contactFormInfo={contactFormInfo}
-      homeIntro={homeIntro}
-      homeHighlight={homeHighlight}
-      homeSubsidiary={homeSubsidiary}
-    />
+    <>
+      <h1 className='sr-only'>
+        {common('sahathai')} {common('terminal')}
+      </h1>
+      <JsonLd data={organizationJsonLd} />
+      <HomePage
+        params={params}
+        contactFormInfo={contactFormInfo}
+        homeIntro={homeIntro}
+        homeHighlight={homeHighlight}
+        homeSubsidiary={homeSubsidiary}
+      />
+    </>
   )
 }
 

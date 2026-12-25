@@ -50,12 +50,12 @@ export function ShareHolderPage() {
 
                   {/* Overlay content wrapper */}
                   <div className='relative z-0 space-y-[50px] px-3 '>
-                    <h2
+                    <h1
                       id={InvestorInformationEnum.Shareholder}
                       className='headline-2 text-black-80 text-center text-navy pt-[60px]'
                     >
                       {t('title')}
-                    </h2>
+                    </h1>
 
                     <Link
                       className=' w-full text-blue-400 subtitle-1 flex items-center justify-center  gap-[9px] !mt-5'

@@ -117,21 +117,23 @@ export function useSubmenu() {
       },
       {
         title: t('pressRelease.title'),
-        pathname: '/press-releases',
+        // Lists need ?page=1: without it, going back from ?page=2 changes the
+        // URL but the router keeps showing the cached page.
+        pathname: '/press-releases?page=1',
         isExternalLink: false,
         isScroll: true,
         icon: <NewspaperIcon width='20' height='20' />,
       },
       {
         title: t('companyNews.title'),
-        pathname: '/news',
+        pathname: '/news?page=1',
         isExternalLink: false,
         isScroll: true,
         icon: <NewspaperIcon width='20' height='20' />,
       },
       {
         title: t('socialResponsibility.title'),
-        pathname: '/social-responsibility',
+        pathname: '/social-responsibility?page=1',
         isExternalLink: false,
         isScroll: true,
         icon: <NewspaperIcon width='20' height='20' />,

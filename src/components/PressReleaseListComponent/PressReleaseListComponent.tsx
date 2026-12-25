@@ -1,3 +1,4 @@
+import { ArticleEmptyState } from '@/components/ArticleEmptyState'
 import { BlogCard } from '@/components/BlogCard'
 import { Menu } from '@/components/Menu'
 import { useTranslations } from 'next-intl'
@@ -26,9 +27,9 @@ export default function PressReleaseListComponent({
 
         <section className='bg-white' id='press-releases'>
           <div className='max-w-[1100px] mx-auto p-6 flex flex-col min-h-[calc(100vh-240px)]'>
-            <h2 className='headline-2 text-blue-400 text-center mb-7'>
+            <h1 className='headline-2 text-blue-400 text-center mb-7'>
               {t('pressRelease')}
-            </h2>
+            </h1>
 
             <div className='flex-1 flex justify-center items-center'>
               {data.length ? (
@@ -47,7 +48,10 @@ export default function PressReleaseListComponent({
                   ))}
                 </div>
               ) : (
-                <p className='text-gray-500'>No results found.</p>
+                <ArticleEmptyState
+                  section='pressRelease'
+                  totalPages={totalPages}
+                />
               )}
             </div>
 

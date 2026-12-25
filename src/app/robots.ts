@@ -1,13 +1,13 @@
 import { MetadataRoute } from 'next'
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.DOMAIN_NAME || 'https://sahathai-ui.vercel.app'
+import { SITE_URL } from '@/config/siteUrl'
 
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: [`${baseUrl}/sitemap.xml`],
+    sitemap: [`${SITE_URL}/sitemap.xml`],
   }
 }

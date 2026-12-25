@@ -25,9 +25,9 @@ export default function ESGPolicy() {
               <div className='flex h-full items-center justify-end'>
                 <div className='text-white max-w-[560px] w-full'>
                   <div className='flex justify-center md:justify-end  items-center gap-3 mb-3 sm:mb-4'>
-                    <h1 className='font-light text-[20px] md:text-[24px]  leading-tight'>
+                    <h2 className='font-light text-[20px] md:text-[24px]  leading-tight'>
                       {t('title')}
-                    </h1>
+                    </h2>
                   </div>
                 </div>
               </div>

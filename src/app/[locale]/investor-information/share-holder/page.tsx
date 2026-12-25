@@ -15,11 +15,11 @@ export async function generateMetadata({
   const t = await getTranslations('MetaData')
 
   return {
-    title: t('PerformanceReport.Title'),
-    description: t('PerformanceReport.Description'),
+    title: t('ShareHolder.Title'),
+    description: t('ShareHolder.Description'),
     openGraph: {
-      title: t('PerformanceReport.Title'),
-      description: t('PerformanceReport.Description'),
+      title: t('ShareHolder.Title'),
+      description: t('ShareHolder.Description'),
       images: [
         {
           url: `${process.env.DOMAIN_NAME}/seo/investor/investor-meta-img-${locale}.png`,

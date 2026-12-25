@@ -23,7 +23,11 @@ export default async function CodeOfConduct({
   )
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string }
+}) {
   const t = await getTranslations('MetaData')
 
   return {
@@ -32,6 +36,14 @@ export async function generateMetadata() {
     openGraph: {
       title: t('codeOfConduct.Title'),
       description: t('codeOfConduct.Description'),
+      images: [
+        {
+          url: `${process.env.DOMAIN_NAME}/seo/investor/investor-meta-img-${locale}.png`,
+          width: 800,
+          height: 600,
+          alt: 'sahathai-investor-meta-image',
+        },
+      ],
     },
   }
 }

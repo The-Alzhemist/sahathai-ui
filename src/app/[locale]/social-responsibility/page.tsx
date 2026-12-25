@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server'
 
 import React from 'react'
 import { ArticleEnum } from '@/enums/ArticleEnum'
+import { getListCanonical } from '@/libs/listCanonical'
 import { getArticles } from '@/libs/strapi/article'
 import { getSustainability } from '@/libs/strapi/sustainability'
 import SocialResponsibilityComponent from '@/components/SocialResponsibilityComponent/SocialResponsibilityComponent'
@@ -30,8 +31,11 @@ export default async function socialResponsibility({
     getSustainability(locale),
   ])
 
+  const t = await getTranslations('Menu')
+
   return (
     <main>
+      <h1 className='sr-only'>{t('socialResponsibility.title')}</h1>
       <SocialResponsibilityComponent
         page={page}
         totalPages={data.meta.pagination.pageCount}
@@ -43,12 +47,21 @@ export default async function socialResponsibility({
   )
 }
 
-export async function generateMetadata() {
+export async function generateMetadata({
+  params: { locale },
+  searchParams,
+}: {
+  params: { locale: string }
+  searchParams: { page?: string }
+}) {
   const t = await getTranslations('MetaData')
 
   return {
     title: t('SocialResponsibility.Title'),
     description: t('SocialResponsibility.Description'),
+    alternates: {
+      canonical: getListCanonical(locale, '/social-responsibility', searchParams.page),
+    },
     openGraph: {
       title: t('SocialResponsibility.Title'),
       description: t('SocialResponsibility.Description'),

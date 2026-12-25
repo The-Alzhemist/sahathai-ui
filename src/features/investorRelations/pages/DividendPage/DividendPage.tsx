@@ -26,11 +26,11 @@ export function DividendPage() {
           />
 
           <Animation>
-            <h2
+            <h1
               className='headline-2 text-black-80 mb-5 text-center text-navy pt-[80px]'
             >
               {t('profit.title')}
-            </h2>
+            </h1>
             <DividendPolicy />
 
             <div className="h-[300px] md:h-[560px] -mt-10 bg-[url('/investor-relations/new/dividend-footer-bg.webp')] bg-cover bg-bottom mix-blend-multiply [mask-image:linear-gradient(to_bottom,transparent,black_40%)]" />

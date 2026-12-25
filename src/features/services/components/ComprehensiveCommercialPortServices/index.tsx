@@ -30,9 +30,9 @@ export function ComprehensiveCommercialPortServices({
       </div>
 
       <Animation className='max-w-[1100px] w-full mt-[90px] mx-auto px-5'>
-        <h2 className='headline-2 text-navy text-[40px] font-[500] leading-[60.48px] text-center'>
+        <h1 className='headline-2 text-navy text-[40px] font-[500] leading-[60.48px] text-center'>
           {servicesHeading?.title?.trim() || t('title')}
-        </h2>
+        </h1>
         <p className='mt-[15px] body-1 text-center text-black-6 whitespace-pre-line'>
           {servicesHeading?.description?.trim() || t('content')}
         </p>

@@ -130,7 +130,7 @@ const MobileSidebar = ({ handleOnToggle, isVisible }: MobileSidebarProps) => {
 
           <div className='flex flex-col mt-10 gap-y-6 text-gray-700'>
             <SidebarLink
-              href='/blog'
+              href='/blog?page=1'
               icon={<NewspaperIcon width='20' height='20' />}
               label={t('blog')}
               onClick={handleOnToggle}
