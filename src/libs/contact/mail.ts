@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer'
+import nodemailer, { type Transporter } from 'nodemailer'
 
 import { ContactUsTypeEnum } from '@/enums/ContactUsEnum'
 import { buildContactEmail, ContactSubmission } from './template'
@@ -20,9 +20,9 @@ function getRecipient(type: ContactUsTypeEnum): string {
   return to
 }
 
-let transporter: nodemailer.Transporter | null = null
+let transporter: Transporter | null = null
 
-function getTransporter(): nodemailer.Transporter {
+function getTransporter(): Transporter {
   if (transporter) return transporter
 
   const { SMTP_HOST, SMTP_USER, SMTP_PASS } = process.env
