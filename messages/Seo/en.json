@@ -92,6 +92,9 @@
     "AnnualReport": {
       "Title": "Sahathai | Annual Report",
       "Description": "The company's annual report (One Report) and information for shareholders and investors."
+    },
+    "NotFound": {
+      "Title": "Sahathai | Page not found"
     }
   }
 }

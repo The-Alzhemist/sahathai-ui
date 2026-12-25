@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 import { PressReleasePageProps } from './interface'
 import { ArticleContent } from '@/components/ArticleContent'
@@ -10,6 +11,9 @@ export async function PressReleasePage({
   title,
   backHref,
 }: PressReleasePageProps) {
+  // Unpublished or deleted article, or a mistyped slug
+  if (!data) notFound()
+
   const t = await getTranslations('NewsPage')
 
   return (

@@ -92,6 +92,9 @@
     "AnnualReport": {
       "Title": "Sahathai | 年度报告",
       "Description": "公司年度报告（One Report）及股东与投资者相关信息。"
+    },
+    "NotFound": {
+      "Title": "Sahathai | 找不到该页面"
     }
   }
 }

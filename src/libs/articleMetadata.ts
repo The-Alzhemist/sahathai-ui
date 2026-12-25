@@ -24,13 +24,15 @@ export async function getArticleMetadata({
   const t = await getTranslations('MetaData')
   const article = await getArticleBySlug(slug, locale)
 
-  const title = article?.seo?.metaTitle || article?.title || t(`${section}.Title`)
+  if (!article) return { title: t('NotFound.Title') }
+
+  const title = article.seo?.metaTitle || article.title || t(`${section}.Title`)
   const description =
-    article?.seo?.metaDescription ||
-    article?.shortDescription ||
+    article.seo?.metaDescription ||
+    article.shortDescription ||
     t(`${section}.Description`)
 
-  const media = article?.seo?.shareImage ?? article?.cover
+  const media = article.seo?.shareImage ?? article.cover
   const image = media
     ? {
         url: getStrapiImageUrl(media.url),

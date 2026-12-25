@@ -7,6 +7,10 @@
     "email": "Email",
     "sahathai": "Sahathai",
     "terminal": "Terminal",
-    "back": "Back to homepage"
+    "back": "Back to homepage",
+    "notFound": {
+      "title": "Page not found",
+      "description": "This page may have been moved or removed, or the link is incorrect."
+    }
   }
 }

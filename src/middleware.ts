@@ -9,5 +9,7 @@ export default createMiddleware({
 })
 
 export const config = {
-  matcher: ['/', '/(th|en|cn)/:path*'],
+  // Everything except the API, Next.js internals and files, so that a path
+  // without a locale gets one instead of the unstyled default 404.
+  matcher: ['/((?!api|_next|_vercel|.*\\..*).*)'],
 }

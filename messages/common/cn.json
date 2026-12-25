@@ -7,6 +7,10 @@
     "email": "电子邮件",
     "sahathai": "Sahathai",
     "terminal": "终端",
-    "back": "返回首页"
+    "back": "返回首页",
+    "notFound": {
+      "title": "找不到该页面",
+      "description": "该页面可能已被移动或删除，或链接有误。"
+    }
   }
 }
