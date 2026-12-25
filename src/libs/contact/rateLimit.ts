@@ -26,6 +26,13 @@ function getRatelimit(): Ratelimit | null {
 export async function isRateLimited(ip: string): Promise<boolean> {
   const limiter = getRatelimit()
   if (!limiter) return false
-  const { success } = await limiter.limit(ip)
-  return !success
+
+  // Fail open: an Upstash outage must not block the contact form
+  try {
+    const { success } = await limiter.limit(ip)
+    return !success
+  } catch (error) {
+    console.error('Contact form: rate limit check failed', error)
+    return false
+  }
 }

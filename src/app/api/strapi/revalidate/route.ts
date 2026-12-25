@@ -13,17 +13,15 @@ import { ARTICLE_REVALIDATE_TAG } from '@/libs/strapi/article'
 //   entry: { id: 4, slug: 'my-article', locale: 'th', type: 'press_release', ... }
 // }
 //
-// Content-types with draft/publish only go live on entry.publish/entry.unpublish.
+// Content-types with draft/publish go live on entry.publish/entry.unpublish.
+// Deleting a published entry only sends entry.delete, without entry.unpublish
+// (checked in the source of Strapi 5.55), so they must listen to it too.
+//
 // Content-types with draftAndPublish: false (e.g. popup-banner) have no publish
 // event at all — entry.create/entry.update/entry.delete are what matter there.
 
-const DRAFT_PUBLISH_EVENTS = ['entry.publish', 'entry.unpublish']
+const DRAFT_PUBLISH_EVENTS = ['entry.publish', 'entry.unpublish', 'entry.delete']
 const NO_DRAFT_PUBLISH_EVENTS = ['entry.create', 'entry.update', 'entry.delete']
-
-// Deleting a published entry only sends entry.delete, without entry.unpublish
-// (checked in the source of Strapi 5.55), so lists whose entries editors remove
-// must listen to it too.
-const DELETABLE_EVENTS = [...DRAFT_PUBLISH_EVENTS, 'entry.delete']
 
 export async function POST(req: NextRequest) {
   const secret = req.headers.get('x-webhook-secret')
@@ -270,7 +268,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (uid === 'api::service-item.service-item') {
-    if (!event || !DELETABLE_EVENTS.includes(event)) {
+    if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
       return NextResponse.json({ ok: true, skipped: true })
     }
 
@@ -309,7 +307,7 @@ export async function POST(req: NextRequest) {
   }
 
   if (uid === 'api::operation-guideline.operation-guideline') {
-    if (!event || !DELETABLE_EVENTS.includes(event)) {
+    if (!event || !DRAFT_PUBLISH_EVENTS.includes(event)) {
       return NextResponse.json({ ok: true, skipped: true })
     }
 
@@ -454,6 +452,11 @@ export async function POST(req: NextRequest) {
 
     const type: ArticleEnum | undefined = entry?.type
     const slug: string | undefined = entry?.slug
+
+    // An unfinished draft can be deleted before it has a type or slug
+    if (event === 'entry.delete' && (!type || !slug)) {
+      return NextResponse.json({ ok: true, skipped: true })
+    }
 
     if (!type || !slug) {
       console.log('Missing entry.type or entry.slug in request body')

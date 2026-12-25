@@ -29,8 +29,9 @@ export async function getArticles({
 }): Promise<ResponseData<ArticleCardDataType[]>> {
   const tag = ARTICLE_REVALIDATE_TAG[type]
 
+  // Newest first; createdAt keeps the order stable when publishDate is equal
   const res = await fetchStrapi(
-    l => `${process.env.NEXT_PUBLIC_STRAPI_BASE_URL}/api/articles?status=published&filters[type][$eq]=${type}&populate=cover&locale=${l}&pagination[page]=${page}&pagination[pageSize]=${perPage}`,
+    l => `${process.env.NEXT_PUBLIC_STRAPI_BASE_URL}/api/articles?status=published&sort[0]=publishDate:desc&sort[1]=createdAt:desc&filters[type][$eq]=${type}&populate=cover&locale=${l}&pagination[page]=${page}&pagination[pageSize]=${perPage}`,
     locale,
     {
       next: {
