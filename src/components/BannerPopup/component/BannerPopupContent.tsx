@@ -5,6 +5,8 @@ import Image from 'next/image'
 import { getStrapiImageUrl } from '@/libs/util'
 import { BannerPopupProps } from '@/components/BannerPopup/component/interface'
 
+const POPUP_WIDTH = 600
+
 export default function BannerPopupContent({ data }: BannerPopupProps) {
   const [open, setOpen] = useState(true)
 
@@ -16,15 +18,23 @@ export default function BannerPopupContent({ data }: BannerPopupProps) {
     return null
   }
 
+  const { width, height } = data.image
+  const aspectRatio = width && height ? width / height : 1
+
   return (
     <section className='fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4'>
-      <div className='relative w-fit max-w-[800px] h-fit'>
+      {/* Explicit width: with w-auto the size would follow the screen's pixel
+          density. The 80vh term keeps the whole image visible on short screens. */}
+      <div
+        className='relative max-w-full'
+        style={{ width: `min(${POPUP_WIDTH}px, ${80 * aspectRatio}vh)` }}
+      >
         <Image
           src={getStrapiImageUrl(data.image.url)}
           alt={data.image.alternativeText || 'Banner Popup'}
-          width={800}
-          height={800}
-          className='block w-auto h-auto max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl'
+          width={POPUP_WIDTH}
+          height={Math.round(POPUP_WIDTH / aspectRatio)}
+          className='block w-full h-auto rounded-lg shadow-2xl'
         />
 
         <div
